@@ -1,0 +1,19 @@
+{
+  "name": "Jithu CAS Exam Preparation",
+  "description": "Mock CAS interview examination: typed mode (no time limit) and voice/video mode (90 seconds per question).",
+  "repository": "https://github.com/Jith2252/CASInterview",
+  "keywords": ["node", "express", "postgres", "cas", "interview"],
+  "stack": "heroku-24",
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password for the /admin page (username: admin). Leave empty to disable the admin page.",
+      "required": false
+    },
+    "RETENTION_DAYS": {
+      "description": "Sessions and recordings older than this many days are deleted automatically.",
+      "value": "30"
+    }
+  },
+  "addons": [{ "plan": "heroku-postgresql:essential-0" }],
+  "buildpacks": [{ "url": "heroku/nodejs" }]
+}

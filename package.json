@@ -1,0 +1,17 @@
+{
+  "name": "cas-interview",
+  "version": "1.0.0",
+  "description": "Jithu CAS Exam Preparation - mock CAS interview (typed and voice/video modes) for Heroku + Postgres",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "license": "MIT"
+}

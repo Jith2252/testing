@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jithu CAS Exam Preparation</title>
+<style>
+:root{--navy:#0b1f44;--navy2:#13306b;--blue:#1d4ed8;--blue-l:#e8efff;--bg:#f3f5f9;--card:#fff;--line:#d9dfea;--ink:#16202f;--mute:#5b6678;--green:#15803d;--green-l:#e6f6ec;--amber:#b45309;--red:#b91c1c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--blue);position:sticky;top:0;z-index:20}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:grid;place-items:center;flex:none}
+.brand h1{font-size:18px;margin:0;line-height:1.2;letter-spacing:.2px}
+.brand small{display:block;color:#b9c7e6;font-size:12px}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 11px;border-radius:99px;font-size:13px;color:#e6edff;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:8px;font-weight:600;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){background:#f1f5fb;border-color:#b8c3d8}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover:not(:disabled){background:#1741b4;border-color:#1741b4}
+.btn.ok{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ok:hover:not(:disabled){background:#116631}
+.btn.danger{background:#fff;color:var(--red);border-color:#e7b4b4}
+.btn.danger:hover:not(:disabled){background:#fdeeee}
+.btn.ghost-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);padding:6px 12px;font-size:14px}
+.btn.ghost-w:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:#fff}
+.btn.lg{padding:13px 26px;font-size:17px}
+#notice{max-width:1280px;margin:12px auto 0;padding:0 20px}
+.warn{background:#fff7e6;border:1px solid #f3d38b;color:#6b4a07;padding:10px 14px;border-radius:8px;font-size:14px}
+#app{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+/* welcome */
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:34px 34px 30px;margin-bottom:18px}
+.hero .tag{display:inline-block;background:rgba(96,165,250,.2);color:#cfe0ff;border:1px solid rgba(147,197,253,.35);padding:3px 12px;border-radius:99px;font-size:13px;margin-bottom:12px}
+.hero h2{margin:0 0 8px;font-size:30px;line-height:1.2}
+.hero p{margin:0;color:#c9d6f2;max-width:760px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card h3{margin:0 0 12px;font-size:18px;color:var(--navy)}
+dl.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:0}
+dl.kv dt{color:var(--mute);font-size:14px}
+dl.kv dd{margin:0;font-weight:600}
+.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.rules li{display:flex;gap:10px;font-size:15px;color:#2b3648}
+.rules li::before{content:"✓";color:var(--green);font-weight:700;flex:none}
+label.f{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+label.f span{font-weight:400;color:var(--mute)}
+input.t{width:100%;padding:11px 13px;border:1px solid #b8c3d8;border-radius:8px;font:inherit;background:#fff}
+input.t:focus,textarea:focus{outline:3px solid #bcd0ff;border-color:var(--blue)}
+.fld{margin-bottom:16px}
+.err{color:var(--red);font-size:13px;margin-top:5px;min-height:18px}
+.disc{font-size:12.5px;color:var(--mute);margin-top:16px}
+/* exam shell */
+.shell{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:84px}
+.side h3{margin:0 0 4px;font-size:15px;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.side .sub{font-size:13px;color:var(--mute);margin-bottom:12px}
+#qlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qi{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:9px 10px;border-radius:9px;border:1px solid transparent;background:#f7f9fc}
+.qi:hover{background:#eef3fb}
+.qi.cur{background:var(--blue-l);border-color:#9db8f5}
+.qn{width:30px;height:30px;border-radius:50%;border:2px solid #b8c3d8;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute);flex:none;background:#fff}
+.qi.done .qn{background:var(--green);border-color:var(--green);color:#fff}
+.qi.cur:not(.done) .qn{border-color:var(--blue);color:var(--blue)}
+.qt{min-width:0;font-size:14px;line-height:1.3;font-weight:600}
+.qt small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:1px}
+.qi.done .qt small{color:var(--green)}
+.side-btns{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.panel{min-width:0}
+.prog{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.prog-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.prog-t b{color:var(--ink);font-size:16px}
+.bar{height:9px;background:#e4e9f2;border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#3b82f6);border-radius:99px;transition:width .25s}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+.qlab{display:inline-block;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.5px;padding:3px 11px;border-radius:6px;text-transform:uppercase}
+.qtitle{font-size:14px;color:var(--blue);font-weight:600;margin:12px 0 2px}
+.qtext{font-size:21px;line-height:1.4;margin:0 0 18px;font-weight:600;color:var(--navy)}
+textarea{display:block;width:100%;min-height:340px;padding:16px 18px;font:17px/1.7 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);border:1.5px solid #b8c3d8;border-radius:10px;resize:vertical;background:#fcfdff;overflow:hidden}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.saved{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.saved.ok{color:var(--green)}.saved.ing{color:var(--mute)}.saved.bad{color:var(--amber)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.nav .sp{flex:1}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+/* review */
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat small{display:block;color:var(--mute);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+.stat b{font-size:19px;color:var(--navy);word-break:break-word}
+.stat.g b{color:var(--green)}.stat.a b{color:var(--amber)}
+.actions{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.actions .sp{flex:1}
+.okbar{background:var(--green-l);border:1px solid #a8dcb9;color:#0f5a2b;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:600}
+.rq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.rq-h{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;background:#f4f7fc;border-bottom:1px solid var(--line)}
+.rq-h .n{flex:none;background:var(--navy);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:13px;margin-top:2px}
+.rq-h h4{margin:0;font-size:16px;flex:1;color:var(--navy)}
+.rq-b{padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7}
+.rq-b.empty{color:var(--amber);font-style:italic}
+.rq-m{padding:0 18px 14px;font-size:13px;color:var(--mute)}
+/* modal & toast */
+.ov{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.md{background:#fff;border-radius:14px;max-width:480px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.md h3{margin:0 0 10px;color:var(--navy)}
+.md p{margin:0 0 8px;color:#2b3648}
+.md .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16202f;color:#fff;padding:11px 18px;border-radius:10px;font-size:14.5px;max-width:92vw;z-index:60;display:none;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+@media (max-width:960px){
+ .grid2{grid-template-columns:1fr}
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .shell>*{min-width:0}
+ .side{position:static;padding:12px}
+ #qlist{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity}
+ #qlist li{flex:none;scroll-snap-align:start}
+ .qi{padding:6px 10px 6px 7px;width:auto}
+ .qt small{display:none}.qt{max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .side .sub{display:none}
+ .side-btns{margin-top:8px;padding-top:8px}
+}
+@media (max-width:560px){
+ #app{padding:12px 12px 50px}.hero{padding:24px 20px}.hero h2{font-size:24px}
+ .card,.qcard{padding:18px 16px}.qtext{font-size:18px}textarea{font-size:16px;padding:13px;min-height:300px}
+ .brand small{display:none}.top-in{padding:10px 12px}.chip{display:none}
+ .nav .btn{flex:1 1 45%}.nav .sp{display:none}
+ dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}
+}
+@media print{
+ .top,#notice,.actions,.rq-m button,.no-print,#toast{display:none!important}
+ body{background:#fff}#app{padding:0;max-width:none}
+ .rq{break-inside:auto;border:1px solid #999}.rq-h{break-after:avoid}
+ .print-title{display:block!important}
+}
+.print-title{display:none;margin-bottom:12px}
+[hidden]{display:none!important}
+.modes{border:0;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.modes legend{padding:0;margin-bottom:6px}
+.mode{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;background:#fff}
+.mode:has(input:checked){border-color:var(--blue);background:var(--blue-l)}
+.mode.off{opacity:.6;cursor:not-allowed}
+.mode input{margin-top:5px}
+.mode b{display:block;font-size:15px}.mode small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.vbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:10px}
+.vstage{position:relative;background:#0b1220;border-radius:12px;aspect-ratio:16/9;overflow:hidden}
+.vstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transform:none}
+.vph{position:absolute;inset:0;display:grid;place-items:center;color:#9fb0cf;text-align:center;font-size:14px;padding:16px;pointer-events:none}
+.vctl{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.vtm{font-size:52px;font-weight:700;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.vtm.low{color:var(--red)}
+.vstate{font-size:14px;color:var(--mute)}.vstate.recording{color:var(--red);font-weight:700}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap}
+.vint{min-height:20px;font-size:14px;color:var(--mute);font-style:italic;margin-bottom:8px}
+.rq-v{padding:14px 18px 0}.rq-v video{width:100%;max-width:480px;border-radius:10px;background:#000}
+@media (max-width:700px){.vbox{grid-template-columns:minmax(0,1fr)}.vtm{font-size:42px}}
+.resume{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.rrow{display:flex;gap:8px}.rrow .t{text-transform:uppercase;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+    <div><h1>Jithu CAS Exam Preparation</h1><small>Mock CAS / Visa Compliance Interview Examination</small></div>
+  </div>
+  <div class="top-r" id="topr"></div>
+</div></header>
+<div id="notice"></div>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const BUILD="server"; /* Heroku build: answers + recordings are synced to the Express/Postgres backend */
+const VOICE_SECS=90;
+/* ---------- Data ---------- */
+const Q=[
+ {t:"Why did you choose the UK?",q:"Why did you choose the UK? How is studying in the UK different from studying in your home country?"},
+ {t:"Other English-speaking countries",q:"What other English-speaking countries did you consider, and why did you not choose them?"},
+ {t:"University of Law",q:"Tell me about the University of Law and explain how you researched it."},
+ {t:"Other universities",q:"What other universities did you research, and why did you choose ULaw instead?"},
+ {t:"Course selection and academic background",q:"Tell me about your chosen course and how it connects with your academic and professional background."},
+ {t:"Course modules and career goals",q:"Explain the course modules and how they support your future career goals."},
+ {t:"Online study and home country",q:"Why can't you study this course online or in your home country?"},
+ {t:"Future employment",q:"Which company would you like to work for after graduation, in what role, and why?"}
+];
+const TITLE="Jithu CAS Exam Preparation";
+const KEY="jithu-cas-exam-v1";
+const $=s=>document.querySelector(s);
+const app=$("#app");
+
+/* ---------- State & storage ---------- */
+const blank=()=>({code:"",stage:"welcome",mode:"type",name:"",date:"",cur:0,answers:Array(8).fill(""),rec:Array(8).fill(null),final:null});
+let S=blank(), storageOK=true;
+try{localStorage.setItem("__t","1");localStorage.removeItem("__t")}catch(e){storageOK=false}
+function load(){
+  if(!storageOK)return;
+  try{
+    const r=localStorage.getItem(KEY); if(!r)return;
+    const o=JSON.parse(r);
+    if(o&&Array.isArray(o.answers)){
+      S=Object.assign(blank(),o);
+      S.answers=Array.from({length:8},(_,i)=>typeof o.answers[i]==="string"?o.answers[i]:"");
+      S.rec=Array.from({length:8},(_,i)=>o.rec&&o.rec[i]&&typeof o.rec[i]==="object"?o.rec[i]:null);
+      S.mode=o.mode==="voice"?"voice":"type";
+      S.cur=Math.min(7,Math.max(0,parseInt(S.cur)||0));
+      if(!["welcome","exam","review"].includes(S.stage))S.stage="welcome";
+    }
+  }catch(e){}
+}
+function saveLocal(){
+  if(!storageOK)return false;
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true}
+  catch(e){storageOK=false;showNotice();return false}
+}
+function persist(){syncSoon();return saveLocal()}
+function showNotice(){
+  $("#notice").innerHTML=storageOK?"":'<div class="warn"><b>Browser storage is unavailable in this view.</b> Your answers are kept only while this page stays open. Open the published link in a normal browser tab for automatic saving, and download your answers regularly.</div>';
+}
+const words=t=>{t=t.trim();return t?t.split(/\s+/).length:0};
+const isVoice=()=>S.mode==="voice";
+const hasRec=i=>!!S.rec[i];
+const answered=i=>S.answers[i].trim().length>0||hasRec(i);
+const nAnswered=()=>S.answers.filter((_,i)=>answered(i)).length;
+const modeLabel=()=>isVoice()?`Voice & video exam (${VOICE_SECS} seconds per question)`:"Typed exam (no time limit)";
+function ansText(i){
+  const a=S.answers[i]; if(a.trim())return a;
+  return hasRec(i)?"[Spoken answer recorded — no transcript was captured. See the recording file.]":"";
+}
+function fmtDate(d){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");
+  if(!m)return "Not specified";
+  return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+}
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function toast(msg,ms=4200){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",ms)}
+function modal({title,body,ok="Confirm",cancel="Cancel",danger=false,onOk}){
+  const r=$("#modalRoot");
+  r.innerHTML=`<div class="ov"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mdT"><h3 id="mdT"></h3><div id="mdB"></div><div class="row"><button class="btn" id="mdC"></button><button class="btn ${danger?"danger":"pri"}" id="mdO"></button></div></div></div>`;
+  $("#mdT").textContent=title; $("#mdC").textContent=cancel; $("#mdO").textContent=ok;
+  const b=$("#mdB"); (Array.isArray(body)?body:[body]).forEach(x=>{const p=document.createElement("p");p.textContent=x;b.appendChild(p)});
+  const close=()=>{r.innerHTML="";document.removeEventListener("keydown",esc)};
+  const esc=e=>{if(e.key==="Escape")close()};
+  document.addEventListener("keydown",esc);
+  $("#mdC").onclick=close; $("#mdO").onclick=()=>{close();onOk&&onOk()};
+  $("#mdC").focus();
+}
+
+/* ---------- Voice engine detection ---------- */
+const ENGINE={kind:null,dict:null,ready:false,why:""};
+async function initEngine(){
+  try{
+    if(BUILD==="artifact"){
+      const d=window.claude&&await window.claude.use("dictation");
+      if(d){ENGINE.kind="dictation";ENGINE.dict=d}
+      else ENGINE.why="Voice mode is not available in this view. Use the full recording version of this site for camera and microphone answers.";
+    }else{
+      if(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)ENGINE.kind="record";
+      else ENGINE.why="This browser or connection does not support camera and microphone recording. Use a current Chrome, Edge or Firefox over https.";
+    }
+  }catch(e){ENGINE.why="Voice mode could not start in this view."}
+  ENGINE.ready=true;updateModeCards();
+}
+function updateModeCards(){
+  const sub=$("#vmSub"),inp=$("#m-voice input");
+  if(!sub||!inp)return;
+  if(ENGINE.kind==="record"){sub.textContent=`Answer out loud on camera. ${VOICE_SECS} seconds per question. Recordings are saved to the exam server so you can resume with your code.`;inp.disabled=false}
+  else if(ENGINE.kind==="dictation"){sub.textContent=`Answer out loud; your speech is turned into text (no video in this view). ${VOICE_SECS} seconds per question.`;inp.disabled=false}
+  else if(!ENGINE.ready){sub.textContent="Checking availability…";inp.disabled=true}
+  else{sub.textContent=ENGINE.why;inp.disabled=true;if(inp.checked){$("#m-type input").checked=true}}
+  $("#m-voice").classList.toggle("off",inp.disabled);
+}
+
+/* ---------- Recording storage (IndexedDB + memory) ---------- */
+const MEM={};
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open("jithu-cas-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+async function idbDo(mode,fn){try{const d=await idb();return await new Promise((res,rej)=>{const t=d.transaction("rec",mode),st=t.objectStore("rec"),rq=fn(st);t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})}catch(e){return null}}
+const idbPut=(k,v)=>idbDo("readwrite",s=>s.put(v,k));
+const idbGet=k=>idbDo("readonly",s=>s.get(k));
+const idbDel=k=>idbDo("readwrite",s=>s.delete(k));
+const idbClear=()=>idbDo("readwrite",s=>s.clear());
+async function restoreRecs(){
+  for(let i=0;i<8;i++){
+    if(!S.rec[i])continue;
+    let b=MEM[i]||await idbGet("q"+i),gone=false;
+    if(!b){const r=await fetchRec(i);b=r.blob;gone=r.gone}
+    if(b)MEM[i]=b;else if(gone)S.rec[i]=null;
+  }
+  persist();
+}
+
+/* ---------- Server sync (Express + Postgres) ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function apiJ(method,url,body){
+  const r=await fetch(url,{method,headers:body?{"Content-Type":"application/json"}:undefined,body:body?JSON.stringify(body):undefined});
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error((d&&d.error)||("HTTP "+r.status)),{status:r.status});
+  return d;
+}
+let syncT=null,syncBusy=false,syncDirty=false,syncOK=true;
+const payload=()=>({name:S.name,date:S.date,mode:S.mode,stage:S.stage,cur:S.cur,answers:S.answers,rec:S.rec.map(r=>r?{dur:r.dur,type:r.type,size:r.size}:null),final:S.final});
+function setSync(ok){
+  if(ok===syncOK)return;
+  syncOK=ok;
+  toast(ok?"Back online — your work is synced to the server.":"Server not reachable. Your work is saved on this device and will sync automatically.",ok?3500:6000);
+}
+async function ensureSession(){
+  if(S.code)return true;
+  if(!S.name)return false;
+  try{const d=await apiJ("POST","/api/sessions",payload());S.code=d.code;saveLocal();renderTop();setSync(true);return true}
+  catch(e){setSync(false);return false}
+}
+function syncSoon(){if(!S.name||S.stage==="welcome")return;clearTimeout(syncT);syncT=setTimeout(syncNow,1200)}
+async function syncNow(){
+  if(syncBusy){syncDirty=true;return false}
+  syncBusy=true;let ok=false;
+  try{
+    if(!(await ensureSession()))throw new Error("no session");
+    await apiJ("PUT","/api/sessions/"+S.code,payload());
+    setSync(true);await uploadPending();ok=true;
+  }catch(e){if(e&&e.status===404){S.code="";saveLocal()}setSync(false)}
+  finally{syncBusy=false;if(syncDirty){syncDirty=false;syncSoon()}}
+  return ok;
+}
+async function settle(){clearTimeout(syncT);while(syncBusy)await sleep(150);return syncNow()}
+async function uploadRec(i,blob){
+  if(!(await ensureSession()))return false;
+  try{
+    const r=await fetch(`/api/sessions/${S.code}/recordings/${i}`,{method:"PUT",headers:{"Content-Type":blob.type||"video/webm"},body:blob});
+    if(!r.ok)throw new Error("upload "+r.status);
+    if(S.rec[i]&&S.rec[i].size===blob.size){S.rec[i].up=true;saveLocal()}
+    return true;
+  }catch(e){return false}
+}
+async function uploadPending(){
+  for(let i=0;i<8;i++)if(S.rec[i]&&!S.rec[i].up&&MEM[i])await uploadRec(i,MEM[i]);
+}
+const apiDelRec=i=>S.code?fetch(`/api/sessions/${S.code}/recordings/${i}`,{method:"DELETE"}).catch(()=>{}):0;
+const apiDeleteSession=code=>code?fetch("/api/sessions/"+code,{method:"DELETE"}).catch(()=>{}):0;
+async function fetchRec(i){
+  if(!S.code)return{blob:null,gone:true};
+  try{
+    const r=await fetch(`/api/sessions/${S.code}/recordings/${i}`);
+    if(r.status===404)return{blob:null,gone:true};
+    if(!r.ok)return{blob:null,gone:false};
+    const blob=await r.blob();idbPut("q"+i,blob);return{blob,gone:false};
+  }catch(e){return{blob:null,gone:false}}
+}
+async function resumeByCode(raw){
+  let c=String(raw||"").toUpperCase().replace(/[^A-Z2-9]/g,"");
+  if(c.length!==12)throw new Error("Codes look like ABCD-EFGH-JK23.");
+  c=c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8);
+  const d=await apiJ("GET","/api/sessions/"+c);
+  S=Object.assign(blank(),{code:d.code,name:d.name,date:d.date,mode:d.mode==="voice"?"voice":"type",stage:d.stage==="review"?"review":"exam",cur:d.cur,answers:d.answers,final:d.final,
+    rec:d.rec.map((r,i)=>r&&d.recorded.includes(i)?Object.assign({},r,{up:true}):null)});
+  for(const k in MEM)delete MEM[k];await idbClear();
+  saveLocal();await restoreRecs();render();window.scrollTo(0,0);
+}
+async function finalSubmit(){
+  const stamp=new Date().toLocaleString("en-GB",{dateStyle:"long",timeStyle:"short"});
+  toast("Submitting…",9000);
+  let ok=false,msg="";
+  S.final=stamp;saveLocal();
+  try{
+    await settle();
+    if(!(await ensureSession()))throw new Error("The server could not be reached.");
+    await apiJ("PUT","/api/sessions/"+S.code,payload());
+    await uploadPending();
+    if(S.rec.some((r,i)=>r&&!r.up))throw new Error("Some recordings have not finished uploading.");
+    await apiJ("POST","/api/sessions/"+S.code+"/submit");
+    ok=true;
+  }catch(e){msg=e&&e.message||"error"}
+  if(!ok){S.final=null;saveLocal()}
+  renderReview();window.scrollTo({top:0});
+  toast(ok?"Examination submitted and saved to the server.":"Not submitted: "+msg+" Your work is safe on this device — press Final Submit again when you are online.",ok?5000:9000);
+}
+setInterval(()=>{if(!syncOK)syncSoon()},15000);
+
+/* ---------- Header ---------- */
+function renderTop(){
+  const t=$("#topr"); t.innerHTML="";
+  if(S.stage==="welcome")return;
+  const c=document.createElement("span");c.className="chip";c.textContent="Candidate: "+(S.name||"—");t.appendChild(c);
+  if(S.code){const k=document.createElement("span");k.className="chip";k.title="Your resume code";k.textContent="Code: "+S.code;t.appendChild(k)}
+  const a=document.createElement("span");a.className="chip";a.textContent=isVoice()?`Voice exam · ${VOICE_SECS}s per question`:"Typed exam · No time limit · Autosave on";t.appendChild(a);
+  const b=document.createElement("button");b.className="btn ghost-w";b.textContent="Restart Examination";b.onclick=askRestart;t.appendChild(b);
+}
+function askRestart(){
+  modal({title:"Restart examination?",body:["This will permanently erase all eight saved answers, any recordings, and the candidate details, on this device and on the server.","Download your answers first if you want to keep them. This cannot be undone."],ok:"Yes, erase and restart",danger:true,onOk:()=>{
+    cleanupVoice();clearTimeout(syncT);apiDeleteSession(S.code);
+    S=blank();for(const k in MEM)delete MEM[k];idbClear();
+    if(storageOK){try{localStorage.removeItem(KEY)}catch(e){}}
+    render(); window.scrollTo(0,0); toast("Examination restarted. All answers cleared.");
+  }});
+}
+
+/* ---------- Welcome ---------- */
+function renderWelcome(){
+  app.innerHTML=`
+  <section class="hero"><span class="tag">Mock Interview Examination</span>
+    <h2>CAS / Visa Compliance Interview — Practice Examination</h2>
+    <p>Prepare for the eight questions commonly asked in a University of Law CAS interview. Choose a typed exam with no time limit, or a spoken exam with ${VOICE_SECS} seconds per question. Nothing is ever submitted or advanced automatically.</p></section>
+  <div class="grid2">
+    <section class="card"><h3>Examination details</h3>
+      <dl class="kv"><dt>University</dt><dd>The University of Law</dd>
+      <dt>Course</dt><dd>MSc Cyber Security Management with Professional Practice</dd>
+      <dt>Campus</dt><dd>Birmingham</dd><dt>Intake</dt><dd>February 2027</dd>
+      <dt>Duration</dt><dd>Two years, full-time</dd><dt>Questions</dt><dd>8 questions</dd></dl>
+      <ul class="rules">
+        <li><span><b>Typed exam:</b> no timers, no warnings, as long as you need.</span></li>
+        <li><span><b>Voice exam:</b> ${VOICE_SECS} seconds per answer; recording stops at 0:00 but you move on only when you click Submit &amp; Next.</span></li>
+        <li>Answers are saved automatically on this device.</li>
+        <li>Move back and forth, edit, or re-record before final submission.</li>
+        <li>At the end, review everything and download as Word or PDF.</li></ul>
+    </section>
+    <section class="card"><h3>Candidate information</h3>
+      <form id="startForm" novalidate>
+        <fieldset class="modes"><legend class="f">Choose examination mode</legend>
+          <label class="mode" id="m-type"><input type="radio" name="mode" value="type" checked><span><b>Typed exam</b><small>Type your answers. No time limit.</small></span></label>
+          <label class="mode" id="m-voice"><input type="radio" name="mode" value="voice"><span><b>Voice &amp; video exam</b><small id="vmSub">Checking availability…</small></span></label>
+        </fieldset>
+        <div class="fld"><label class="f" for="cn">Candidate name</label><input class="t" id="cn" autocomplete="name" maxlength="120" placeholder="Enter your full name"><div class="err" id="cnErr"></div></div>
+        <div class="fld"><label class="f" for="cd">Examination date <span>(optional)</span></label><input class="t" id="cd" type="date"></div>
+        <button class="btn pri lg" type="submit" style="width:100%">Start Examination</button>
+      </form>
+      <div class="resume"><label class="f" for="rc">Already started? Resume with your code</label>
+        <div class="rrow"><input class="t" id="rc" placeholder="ABCD-EFGH-JK23" maxlength="20" autocomplete="off" spellcheck="false"><button class="btn" id="rb" type="button">Resume</button></div>
+        <div class="err" id="rcErr"></div></div>
+      <p class="disc">This is an independent practice tool. It is not affiliated with, endorsed by, or connected to The University of Law, UKVI or any official examination provider. Your answers and recordings are saved on the exam server under a private resume code, and are deleted automatically after the retention period (default 30 days). Recordings include your face and voice; only start the voice exam if you are happy with that.</p>
+    </section>
+  </div>`;
+  $("#cn").value=S.name||""; $("#cd").value=S.date||todayISO();
+  if(S.mode==="voice")$("#m-voice input").checked=true;
+  updateModeCards();
+  $("#rb").onclick=async()=>{
+    $("#rcErr").textContent="";$("#rb").disabled=true;
+    try{await resumeByCode($("#rc").value)}
+    catch(e){const m=e&&e.status===404?"No exam found for that code.":(e&&e.message)||"Could not resume.";const el=$("#rcErr");if(el)el.textContent=m}
+    finally{const b=$("#rb");if(b)b.disabled=false}
+  };
+  $("#startForm").onsubmit=e=>{
+    e.preventDefault();
+    const n=$("#cn").value.trim();
+    if(!n){$("#cnErr").textContent="Please enter the candidate name to begin.";$("#cn").focus();return}
+    const m=document.querySelector('input[name=mode]:checked').value;
+    S.code="";S.name=n;S.date=$("#cd").value;S.mode=m==="voice"&&ENGINE.kind?"voice":"type";S.stage="exam";S.cur=0;persist();render();window.scrollTo(0,0);
+  };
+}
+
+/* ---------- Exam ---------- */
+let savedTimer=null;
+function setSaved(state,text){
+  const el=$("#savedInd"); if(!el)return;
+  el.className="saved "+state; el.textContent=text;
+}
+function nowStr(){return new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function flushSave(manual){
+  clearTimeout(savedTimer);
+  const ok=persist();
+  if(ok)setSaved("ok","✓ Saved "+nowStr());
+  else setSaved("bad","Not saved to browser (storage unavailable)");
+  if(manual)toast(ok?"Answer saved.":"Storage unavailable here — answer kept in this page only. Download to keep it.");
+}
+function refreshChrome(){
+  const done=nAnswered();
+  const list=$("#qlist");
+  if(list){
+    [...list.children].forEach((li,i)=>{
+      const b=li.firstChild;
+      b.className="qi"+(i===S.cur?" cur":"")+(answered(i)?" done":"");
+      b.querySelector(".qn").textContent=answered(i)?"✓":String(i+1);
+      b.querySelector("small").textContent=i===S.cur?(answered(i)?"Current · answered":"Current"):(answered(i)?"Answered":"Not answered");
+      b.setAttribute("aria-current",i===S.cur?"step":"false");
+    });
+  }
+  const pt=$("#progT"); if(pt){pt.innerHTML=`<span><b>Question ${S.cur+1} of 8</b></span><span>${done} completed · ${8-done} remaining</span>`}
+  const pb=$("#progB"); if(pb)pb.style.width=(done/8*100)+"%";
+  const ss=$("#sideSub"); if(ss)ss.textContent=`${done} of 8 answered`;
+}
+function autoGrow(ta){ta.style.height="auto";ta.style.height=Math.max(isVoice()?170:340,ta.scrollHeight+4)+"px"}
+function go(i){S.cur=i;S.final=null;persist();renderExam();window.scrollTo({top:0})}
+function toReview(){cleanupVoice();S.stage="review";persist();render();window.scrollTo({top:0})}
+function renderExam(){
+  cleanupVoice();
+  const i=S.cur,q=Q[i],vo=isVoice();
+  const vbox=vo?`
+    <div class="vbox">
+      <div class="vstage"><video id="vVid" playsinline></video><div class="vph" id="vPh"></div></div>
+      <div class="vctl">
+        <div class="vtm" id="vTm">${fmtT(VOICE_SECS)}</div>
+        <div class="bar"><i id="vBar" style="width:100%"></i></div>
+        <div class="vstate" id="vState" aria-live="polite"></div>
+        <div class="err" id="vErr" role="alert"></div>
+        <div class="vbtns"><button class="btn pri lg" id="vStart" type="button">● Start Answer</button><button class="btn danger lg" id="vStop" type="button" hidden>■ Stop</button><button class="btn" id="vRe" type="button" hidden>Re-record</button></div>
+      </div>
+    </div>
+    <div class="vint" id="vInt"></div>`:"";
+  app.innerHTML=`
+  <div class="shell">
+    <aside class="side" aria-label="Question navigator">
+      <h3>Questions</h3><div class="sub" id="sideSub"></div>
+      <ul id="qlist"></ul>
+      <div class="side-btns"><button class="btn" id="goReview">Review all answers</button></div>
+    </aside>
+    <main class="panel">
+      <div class="prog"><div class="prog-t" id="progT"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8"><i id="progB"></i></div></div>
+      <section class="qcard">
+        <span class="qlab">Question ${i+1}</span>
+        <div class="qtitle" id="qTitle"></div>
+        <h2 class="qtext" id="qText"></h2>
+        ${vbox}
+        <label for="ans" class="f" style="color:var(--mute)">${vo?"Transcript <span>(editable after you finish speaking)</span>":"Your answer"}</label>
+        <textarea id="ans" spellcheck="true" aria-label="Answer for question ${i+1}"></textarea>
+        <div class="meta"><span id="wc"></span><span class="saved ing" id="savedInd" aria-live="polite">Autosave on</span></div>
+        <div class="nav">
+          <button class="btn" id="prev">← Previous</button>
+          <span class="sp"></span>
+          <button class="btn" id="save">Save Answer</button>
+          <button class="btn pri" id="next"></button>
+        </div>
+        <div class="hint" id="hintT"></div>
+      </section>
+    </main>
+  </div>`;
+  $("#qTitle").textContent=q.t; $("#qText").textContent=q.q;
+  $("#hintT").innerHTML=vo?`Each answer has a ${VOICE_SECS}-second limit. Recording stops automatically at 0:00, but you move on only when you click <b>Submit &amp; Next</b>.`:`No time limit. Nothing is submitted or advanced automatically — click <b>Submit &amp; Next</b> when you are ready.`;
+  const list=$("#qlist");
+  Q.forEach((x,k)=>{
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.type="button";b.innerHTML='<span class="qn"></span><span class="qt"><span class="tt"></span><small></small></span>';
+    b.querySelector(".tt").textContent=x.t; b.onclick=()=>go(k);
+    li.appendChild(b);list.appendChild(li);
+  });
+  const ta=$("#ans"); ta.value=S.answers[i];
+  ta.placeholder=vo?"Your spoken answer will appear here as text.":"Type your answer here. You can write as much as you need, and you can paste text too.";
+  const upd=()=>{$("#wc").textContent=words(ta.value)+" words · "+ta.value.length+" characters"};
+  ta.addEventListener("input",()=>{
+    S.answers[i]=ta.value;S.final=null;autoGrow(ta);upd();refreshChrome();
+    setSaved("ing","Saving…");clearTimeout(savedTimer);savedTimer=setTimeout(()=>flushSave(false),300);
+  });
+  ta.addEventListener("blur",()=>flushSave(false));
+  V.upd=()=>{ta.value=S.answers[i];autoGrow(ta);upd();refreshChrome()};
+  upd();refreshChrome();requestAnimationFrame(()=>autoGrow(ta));
+  if(S.answers[i]){setSaved("ok","✓ Saved")}
+  $("#prev").disabled=i===0; $("#prev").onclick=()=>{flushSave(false);go(i-1)};
+  $("#save").onclick=()=>flushSave(true);
+  const nx=$("#next"); nx.textContent=i===7?"Submit & Review →":"Submit & Next →";
+  nx.onclick=()=>{cleanupVoice();flushSave(false);if(i===7)toReview();else go(i+1)};
+  $("#goReview").onclick=()=>{flushSave(false);toReview()};
+  if(vo)mountVoice(i);else if(window.innerWidth>960)ta.focus({preventScroll:true});
+}
+
+/* ---------- Voice answering ---------- */
+const V={running:false,i:-1,timer:null,endAt:0,startAt:0,stream:null,rec:null,chunks:[],sr:null,srFinal:"",unsubs:[],mime:"",upd:null,url:null};
+function fmtT(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+const g=id=>document.getElementById(id);
+function vSet(st){
+  if(!g("vStart"))return;
+  g("vStart").hidden=!(st==="idle"||st==="starting");g("vStart").disabled=st==="starting";
+  g("vStop").hidden=st!=="recording";g("vRe").hidden=st!=="done";
+  g("vState").textContent={idle:"Ready — click Start Answer, then speak.",starting:"Starting… allow access if your browser asks.",recording:"● Recording — speak now",done:"Answer captured. Play it back, edit the transcript, or re-record."}[st];
+  g("vState").className="vstate "+st;
+  g("ans").readOnly=st!=="done";
+}
+function vShowPh(msg){const p=g("vPh");if(p){p.textContent=msg;p.hidden=!msg}}
+function vShowDone(i){
+  vSet("done");
+  const v=g("vVid");if(!v)return;
+  if(MEM[i]){
+    if(V.url)URL.revokeObjectURL(V.url);
+    V.url=URL.createObjectURL(MEM[i]);v.srcObject=null;v.muted=false;v.controls=true;v.src=V.url;vShowPh("");
+    g("vTm").textContent=fmtT(VOICE_SECS-(S.rec[i]?S.rec[i].dur:0))+" left";
+  }else{v.removeAttribute("src");v.srcObject=null;v.controls=false;vShowPh(ENGINE.kind==="dictation"?"Voice-to-text answer captured (no video in this view).":"Answer captured.");}
+  g("vTm").classList.remove("low");
+}
+function mountVoice(i){
+  const v=g("vVid");v.muted=true;
+  if(S.answers[i].trim()||hasRec(i))vShowDone(i);
+  else{
+    vSet("idle");
+    vShowPh(ENGINE.kind==="dictation"?"Voice-to-text mode: your microphone is used for speech only. No video is recorded in this view.":"Your camera preview will appear here when you start.");
+  }
+  if(ENGINE.kind==="dictation"){
+    const d=ENGINE.dict;
+    V.unsubs.push(d.onFinal(({text})=>{
+      let t=text;if(!S.answers[i].trim())t=t.trimStart();
+      S.answers[i]+=t;S.final=null;persist();if(S.cur===i)V.upd&&V.upd();
+    }));
+    V.unsubs.push(d.onPartial(({text})=>{const e=g("vInt");if(e)e.textContent=text?"… "+text:""}));
+    V.unsubs.push(d.onState(({state,reason})=>{if(state==="idle"&&V.running)vStop(reason==="time_limit"?"time":"ended")}));
+  }
+  g("vStart").onclick=()=>vStartClick(i);
+  g("vStop").onclick=()=>vStop("stop");
+  g("vRe").onclick=()=>modal({title:"Re-record this answer?",body:["Your current recording and transcript for this question will be erased and replaced."],ok:"Yes, re-record",danger:true,onOk:()=>{
+    S.answers[i]="";S.rec[i]=null;delete MEM[i];idbDel("q"+i);apiDelRec(i);persist();
+    const v2=g("vVid");if(v2){v2.removeAttribute("src");v2.controls=false}
+    g("vTm").textContent=fmtT(VOICE_SECS);g("vBar").style.width="100%";g("vErr").textContent="";
+    vSet("idle");vShowPh(ENGINE.kind==="dictation"?"Voice-to-text mode: no video is recorded in this view.":"Your camera preview will appear here when you start.");
+    V.upd&&V.upd();
+  }});
+}
+function vStartClick(i){
+  if(V.running)return;
+  g("vErr").textContent="";
+  if(!ENGINE.kind){g("vErr").textContent=ENGINE.ready?ENGINE.why:"Voice mode is still starting. Please try again in a moment.";return}
+  if(ENGINE.kind==="dictation"){
+    vSet("starting");
+    const p=ENGINE.dict.start();
+    p.then(()=>{if(S.cur===i&&g("vStart"))vBegin(i);else ENGINE.dict.stop().catch(()=>{})}).catch(e=>vFail(e));
+  }else vStartRecord(i);
+}
+function vFail(e){
+  const n=(e&&(e.name||e.code))||"",el=g("vErr");
+  let m="Could not start: "+((e&&e.message)||n||"unknown error");
+  if(/NotAllowed|Security|not_granted/.test(n))m="Microphone or camera access was blocked. Allow access (camera icon in the address bar, or the page's Permissions menu), then try again.";
+  else if(/NotFound/.test(n))m="No camera or microphone was found on this device.";
+  else if(/NotReadable|Abort/.test(n))m="The camera or microphone is being used by another app. Close it and try again.";
+  else if(/unavailable/.test(n))m="Voice-to-text is not available in this view.";
+  else if(/dismissed|stopped/.test(n))m="";
+  if(el)el.textContent=m;
+  vSet("idle");
+}
+function vBegin(i){
+  V.running=true;V.i=i;V.startAt=Date.now();V.endAt=V.startAt+VOICE_SECS*1000;
+  vSet("recording");clearInterval(V.timer);V.timer=setInterval(vTick,200);vTick();
+}
+function vTick(){
+  const rem=(V.endAt-Date.now())/1000;
+  const tm=g("vTm"),bar=g("vBar");
+  if(tm){tm.textContent=fmtT(rem);tm.classList.toggle("low",rem<=15)}
+  if(bar)bar.style.width=Math.max(0,rem/VOICE_SECS*100)+"%";
+  if(rem<=0)vStop("time");
+}
+async function vStartRecord(i){
+  vSet("starting");
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:"user"},audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){
+    if(e&&/NotFound|Overconstrained/.test(e.name)){
+      try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){return vFail(e2)}
+    }else return vFail(e);
+  }
+  if(!g("vStart")||S.cur!==i||S.stage!=="exam"){stream.getTracks().forEach(t=>t.stop());return}
+  V.stream=stream;
+  const v=g("vVid");
+  if(stream.getVideoTracks().length){v.srcObject=stream;v.muted=true;v.controls=false;v.play().catch(()=>{});vShowPh("")}
+  else vShowPh("No camera found — recording voice only.");
+  const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+  const aTypes=["audio/webm;codecs=opus","audio/webm","audio/mp4"];
+  const mime=(stream.getVideoTracks().length?types:aTypes).find(t=>MediaRecorder.isTypeSupported(t))||"";
+  let rec;
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){stream.getTracks().forEach(t=>t.stop());return vFail(e)}
+  V.rec=rec;V.chunks=[];V.mime=rec.mimeType||mime||"video/webm";
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)V.chunks.push(e.data)};
+  rec.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    const dur=Math.min(VOICE_SECS,Math.round((Date.now()-V.startAt)/1000));
+    const blob=new Blob(V.chunks,{type:V.mime});
+    if(blob.size){
+      MEM[i]=blob;S.rec[i]={dur,type:V.mime,size:blob.size};S.final=null;persist();await idbPut("q"+i,blob);uploadRec(i,blob);
+    }
+    if(S.cur===i&&S.stage==="exam"&&g("vStart"))vShowDone(i);
+    refreshChrome();
+  };
+  rec.start(1000);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    try{
+      const sr=new SR();sr.continuous=true;sr.interimResults=true;sr.lang="en-GB";V.sr=sr;V.srFinal="";
+      sr.onresult=ev=>{
+        let interim="";
+        for(let k=ev.resultIndex;k<ev.results.length;k++){
+          const r=ev.results[k];
+          if(r.isFinal)V.srFinal+=(V.srFinal?" ":"")+r[0].transcript.trim();else interim+=r[0].transcript;
+        }
+        S.answers[i]=V.srFinal;const ta=g("ans");
+        if(ta){ta.value=V.srFinal+(interim?(V.srFinal?" ":"")+interim:"");autoGrow(ta)}
+      };
+      sr.onend=()=>{if(V.running&&V.sr===sr){try{sr.start()}catch(e){}}};
+      sr.onerror=()=>{};
+      sr.start();
+    }catch(e){V.sr=null}
+  }
+  vBegin(i);
+}
+function vStop(reason){
+  if(!V.running)return;
+  V.running=false;clearInterval(V.timer);
+  const i=V.i;
+  if(ENGINE.kind==="dictation"){
+    ENGINE.dict.stop().catch(()=>{}).then(()=>{if(S.cur===i&&g("vStart")){V.upd&&V.upd();vShowDone(i)}persist()});
+    vSet("done");
+  }else{
+    if(V.sr){const sr=V.sr;V.sr=null;try{sr.stop()}catch(e){}persist()}
+    if(V.rec&&V.rec.state!=="inactive")try{V.rec.stop()}catch(e){}
+    vSet("done");
+  }
+  const tm=g("vTm");if(tm){tm.classList.remove("low")}
+  if(reason==="time")toast("Time is up — your answer was stopped at 0:00. Click Submit & Next when you are ready.",6000);
+}
+function cleanupVoice(){
+  if(V.running)vStop("leave");
+  clearInterval(V.timer);
+  V.unsubs.forEach(f=>{try{f()}catch(e){}});V.unsubs=[];
+  if(V.stream&&(!V.rec||V.rec.state==="inactive")){V.stream.getTracks().forEach(t=>t.stop())}
+  V.stream=null;V.upd=null;
+  if(V.url){URL.revokeObjectURL(V.url);V.url=null}
+}
+
+/* ---------- Review ---------- */
+function renderReview(){
+  cleanupVoice();
+  const done=nAnswered(),un=8-done,haveMedia=Object.keys(MEM).length>0;
+  app.innerHTML=`
+  <h2 class="print-title" id="pt"></h2>
+  ${S.final?`<div class="okbar">✓ Examination submitted on ${S.final}. You can still download your answers below.</div>`:""}
+  <div class="sum">
+    <div class="stat"><small>Candidate</small><b id="sName"></b></div>
+    <div class="stat"><small>Examination date</small><b id="sDate"></b></div>
+    <div class="stat"><small>Mode</small><b id="sMode"></b></div>
+    <div class="stat"><small>Resume code</small><b id="sCode" style="font-size:16px"></b></div>
+    <div class="stat"><small>Total questions</small><b>8</b></div>
+    <div class="stat g"><small>Answered</small><b>${done}</b></div>
+    <div class="stat ${un?"a":"g"}"><small>Unanswered</small><b>${un}</b></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="back">← Back to examination</button><span class="sp"></span>
+    <button class="btn" id="dDocx">Download Word (.docx)</button>
+    <button class="btn" id="dPdf">Download PDF (.pdf)</button>
+    ${haveMedia?'<button class="btn" id="dRec">Download recordings (.zip)</button>':""}
+    <button class="btn" id="prn">Print</button>
+    <button class="btn ok" id="fin">Final Submit</button>
+  </div>
+  <div id="rqs"></div>`;
+  $("#sName").textContent=S.name||"—"; $("#sDate").textContent=fmtDate(S.date); $("#sMode").textContent=isVoice()?"Voice & video":"Typed";$("#sCode").textContent=S.code||"Not saved to server yet"; $("#pt").textContent=TITLE+" — "+(S.name||"");
+  const box=$("#rqs");
+  Q.forEach((x,i)=>{
+    const d=document.createElement("section");d.className="rq";
+    d.innerHTML='<div class="rq-h"><span class="n"></span><h4></h4><button class="btn no-print">Edit</button></div><div class="rq-v no-print"></div><div class="rq-b"></div><div class="rq-m"></div>';
+    d.querySelector(".n").textContent="Q"+(i+1);
+    d.querySelector("h4").textContent=x.q;
+    d.querySelector("button").onclick=()=>{S.stage="exam";S.cur=i;S.final=null;persist();render();window.scrollTo({top:0})};
+    if(MEM[i]){
+      const v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(MEM[i]);d.querySelector(".rq-v").appendChild(v);
+    }else d.querySelector(".rq-v").remove();
+    const b=d.querySelector(".rq-b"),txt=ansText(i);
+    if(txt){b.textContent=txt;d.querySelector(".rq-m").textContent=(S.answers[i].trim()?words(S.answers[i])+" words":"")+(S.rec[i]?(S.answers[i].trim()?" · ":"")+"recording "+fmtT(S.rec[i].dur):"")}
+    else{b.textContent="No answer provided.";b.classList.add("empty")}
+    box.appendChild(d);
+  });
+  $("#back").onclick=()=>{S.stage="exam";persist();render();window.scrollTo({top:0})};
+  $("#dDocx").onclick=()=>doDownload("docx");
+  $("#dPdf").onclick=()=>doDownload("pdf");
+  if(haveMedia)$("#dRec").onclick=downloadRecs;
+  $("#prn").onclick=()=>{
+    try{window.print()}catch(e){}
+    toast("If no print dialog opened, printing is blocked in this embedded view. Download the PDF and print it, or open the page in a full browser tab.",7000);
+  };
+  $("#fin").onclick=()=>{
+    const body=["You are about to submit your examination with "+done+" of 8 questions answered."];
+    if(un)body.push(un+" question"+(un>1?"s are":" is")+" still unanswered. You can go back and complete "+(un>1?"them":"it")+" first.");
+    body.push("You can still edit answers and download your documents after submitting.");
+    modal({title:"Submit examination?",body,ok:"Yes, submit",onOk:finalSubmit});
+  };
+}
+
+/* ---------- Export helpers ---------- */
+const enc=new TextEncoder();
+const safeName=()=>(S.name||"Candidate").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"Candidate";
+let CRC=null;
+function crc32(b){
+  if(!CRC){CRC=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC[n]=c>>>0}}
+  let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;
+}
+function zip(files,mime){
+  const parts=[],cen=[];let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name),d=f.data,crc=crc32(d);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);
+    lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+    ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);
+    ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+d.length;
+  }
+  let cs=0;cen.forEach(p=>cs+=p.length);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:mime||"application/zip"});
+}
+
+/* ---------- DOCX ---------- */
+function buildDocx(){
+  const x=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,"").replace(/\t/g,"    ").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const run=(t,o={})=>`<w:r><w:rPr>${o.b?"<w:b/>":""}${o.i?"<w:i/>":""}${o.color?`<w:color w:val="${o.color}"/>`:""}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:""}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const para=(runs,o={})=>`<w:p><w:pPr>${o.keep?"<w:keepNext/>":""}${o.bar?`<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="1D4ED8"/></w:pBdr>`:""}${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:""}<w:spacing w:before="${o.before||0}" w:after="${o.after==null?120:o.after}" w:line="${o.line||276}" w:lineRule="auto"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:""}${o.jc?`<w:jc w:val="${o.jc}"/>`:""}</w:pPr>${runs}</w:p>`;
+  const done=nAnswered();
+  let b="";
+  b+=para(run(TITLE,{b:1,sz:44,color:"0B1F44"}),{after:40,jc:"left"});
+  b+=para(run("Mock CAS / Visa Compliance Interview Examination",{sz:24,color:"1D4ED8"}),{after:40});
+  b+=para(run("MSc Cyber Security Management with Professional Practice · The University of Law, Birmingham · February 2027 intake",{sz:20,color:"5B6678"}),{after:200});
+  const info=(l,v)=>para(run(l+": ",{b:1,sz:22})+run(v,{sz:22}),{after:40});
+  b+=info("Candidate name",S.name||"—")+info("Exam mode",modeLabel())+info("Examination date",fmtDate(S.date))+info("Total questions","8")+info("Answered / unanswered",done+" / "+(8-done));
+  b+=para("",{after:120});
+  Q.forEach((q,i)=>{
+    b+=para(run("Question "+(i+1)+" — "+q.t,{b:1,sz:26,color:"0B1F44"}),{keep:1,shd:"E8EFFF",before:240,after:100});
+    b+=para(run(q.q,{b:1,sz:23}),{keep:1,after:100});
+    b+=para(run("Candidate's answer",{b:1,sz:20,color:"1D4ED8"}),{keep:1,after:60});
+    const a=ansText(i);
+    if(a.trim()){a.replace(/\r\n?/g,"\n").split("\n").forEach(l=>{b+=para(l?run(l,{sz:22}):"",{bar:1,ind:200,after:60,line:300})})}
+    else b+=para(run("No answer provided.",{i:1,sz:22,color:"B45309"}),{bar:1,ind:200});
+  });
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const hdr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const doc=hdr+`<w:document ${NS}><w:body>${b}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="709" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const ftr=hdr+`<w:ftr ${NS}><w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="4" w:space="6" w:color="B8C3D8"/></w:pBdr><w:jc w:val="center"/></w:pPr>${run(TITLE+"   |   Page ",{sz:18,color:"5B6678"})}<w:fldSimple w:instr=" PAGE ">${run("1",{sz:18,color:"5B6678"})}</w:fldSimple>${run(" of ",{sz:18,color:"5B6678"})}<w:fldSimple w:instr=" NUMPAGES ">${run("1",{sz:18,color:"5B6678"})}</w:fldSimple></w:p></w:ftr>`;
+  const styles=hdr+`<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`;
+  const ct=hdr+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
+  const rels=hdr+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
+  const drels=hdr+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`;
+  const core=hdr+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(TITLE)}</dc:title><dc:creator>${x(S.name||"Candidate")}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().replace(/\.\d+Z$/,"Z")}</dcterms:created></cp:coreProperties>`;
+  const F=(n,s)=>({name:n,data:enc.encode(s)});
+  return zip([F("[Content_Types].xml",ct),F("_rels/.rels",rels),F("word/document.xml",doc),F("word/styles.xml",styles),F("word/_rels/document.xml.rels",drels),F("word/footer1.xml",ftr),F("docProps/core.xml",core)],"application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+}
+
+/* ---------- PDF ---------- */
+const CP={0x20AC:128,0x201A:130,0x0192:131,0x201E:132,0x2026:133,0x2020:134,0x2021:135,0x02C6:136,0x2030:137,0x0160:138,0x2039:139,0x0152:140,0x017D:142,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2013:150,0x2014:151,0x02DC:152,0x2122:153,0x0161:154,0x203A:155,0x0153:156,0x017E:158,0x0178:159};
+function winBytes(s){
+  const out=[];
+  for(const ch of String(s)){
+    const c=ch.codePointAt(0);
+    if(c===9){out.push(32,32,32,32)}
+    else if(c>=32&&c<=126||c>=160&&c<=255)out.push(c);
+    else if(CP[c])out.push(CP[c]);
+    else if(c===0x2192)out.push(45,62);
+    else if(c===0x2212)out.push(45);
+    else if(c<32||c===127){}
+    else out.push(63);
+  }
+  return out;
+}
+function buildPDF(){
+  const W=595.28,H=841.89,M=56,CW=W-2*M,BOT=60;
+  const cv=document.createElement("canvas").getContext("2d");
+  const meas=(bytes,f,sz)=>{cv.font=(f==="F2"?"bold ":f==="F3"?"italic ":"")+"100px Arial, Helvetica, sans-serif";return cv.measureText(String.fromCharCode(...bytes.map(b=>b>=128&&b<=159?(Object.keys(CP).find(k=>CP[k]===b)|0):b))).width*sz/100};
+  const hex=bytes=>bytes.map(b=>b.toString(16).padStart(2,"0")).join("");
+  const f2=n=>n.toFixed(2);
+  function wrap(text,f,sz,maxW){
+    const lines=[];
+    String(text).replace(/\r\n?/g,"\n").split("\n").forEach(par=>{
+      if(!par.trim()){lines.push("");return}
+      const ws=par.split(/ +/);let cur="";
+      const w=s=>meas(winBytes(s),f,sz);
+      for(let word of ws){
+        if(w(word)>maxW){
+          if(cur){lines.push(cur);cur=""}
+          let piece="";
+          for(const ch of word){if(w(piece+ch)>maxW&&piece){lines.push(piece);piece=ch}else piece+=ch}
+          cur=piece;continue;
+        }
+        const t=cur?cur+" "+word:word;
+        if(w(t)<=maxW)cur=t;else{lines.push(cur);cur=word}
+      }
+      lines.push(cur);
+    });
+    return lines;
+  }
+  const pages=[];let ops,y;
+  const col=(r,g,b)=>`${f2(r/255)} ${f2(g/255)} ${f2(b/255)} rg`;
+  const text=(s,f,sz,x,yy,c)=>{const by=winBytes(s);if(!by.length)return;ops.push(`${c||col(22,32,47)}\nBT /${f} ${sz} Tf ${f2(x)} ${f2(yy)} Td <${hex(by)}> Tj ET`)};
+  const rect=(x,yy,w,h,c)=>ops.push(`${c}\n${f2(x)} ${f2(yy)} ${f2(w)} ${f2(h)} re f`);
+  function newPage(first){
+    ops=[];pages.push(ops);
+    if(first){
+      rect(0,H-96,W,96,col(11,31,68));rect(0,H-100,W,4,col(29,78,216));
+      text(TITLE,"F2",24,M,H-52,col(255,255,255));
+      text("Mock CAS / Visa Compliance Interview Examination","F1",11,M,H-74,col(190,205,235));
+      y=H-130;
+    }else{
+      rect(0,H-30,W,30,col(11,31,68));text(TITLE,"F2",10,M,H-20,col(255,255,255));
+      y=H-60;
+    }
+  }
+  const ensure=h=>{if(y-h<BOT)newPage(false)};
+  newPage(true);
+  const done=nAnswered();
+  const info=(l,v)=>{
+    const lines=wrap(v,"F1",11,CW-130);ensure(lines.length*15+4);
+    text(l,"F2",11,M,y,col(91,102,120));
+    lines.forEach((ln,k)=>{text(ln,"F1",11,M+130,y-k*15)});y-=lines.length*15+3;
+  };
+  info("Candidate name",S.name||"—");info("Examination date",fmtDate(S.date));info("Exam mode",modeLabel());
+  info("Programme","MSc Cyber Security Management with Professional Practice");
+  info("University / campus","The University of Law, Birmingham (February 2027 intake)");
+  info("Total questions","8");info("Answered",String(done));info("Unanswered",String(8-done));
+  y-=8;ops.push(`0.85 0.88 0.92 RG 0.8 w ${f2(M)} ${f2(y)} m ${f2(W-M)} ${f2(y)} l S`);y-=20;
+  Q.forEach((q,i)=>{
+    const tl=wrap("Question "+(i+1)+" — "+q.t,"F2",12,CW-20);
+    const ql=wrap(q.q,"F2",11,CW);
+    ensure(tl.length*17+ql.length*15+60);
+    const hh=tl.length*17+10;
+    rect(M,y-hh+14,CW,hh,col(232,239,255));rect(M,y-hh+14,3.5,hh,col(29,78,216));
+    tl.forEach((ln,k)=>text(ln,"F2",12,M+12,y-k*17,col(11,31,68)));
+    y-=hh+8;
+    ql.forEach(ln=>{ensure(16);text(ln,"F2",11,M,y,col(22,32,47));y-=15});
+    y-=6;ensure(34);text("CANDIDATE'S ANSWER","F2",8.5,M,y,col(29,78,216));y-=14;
+    const a=ansText(i);
+    if(a.trim()){
+      wrap(a,"F1",10.5,CW-14).forEach(ln=>{
+        ensure(15);rect(M,y-4,1.8,15,col(184,195,216));
+        text(ln,"F1",10.5,M+12,y);y-=14.5;
+      });
+    }else{ensure(16);text("No answer provided.","F3",10.5,M+12,y,col(180,83,9));y-=15}
+    y-=18;
+  });
+  const N=pages.length;
+  pages.forEach((p,k)=>{
+    ops=p;
+    ops.push(`0.85 0.88 0.92 RG 0.6 w ${f2(M)} 42 m ${f2(W-M)} 42 l S`);
+    text(TITLE+"  |  "+(S.name||""),"F1",8.5,M,28,col(91,102,120));
+    const pg="Page "+(k+1)+" of "+N,wd=meas(winBytes(pg),"F1",8.5);
+    text(pg,"F1",8.5,W-M-wd,28,col(91,102,120));
+  });
+  /* assemble */
+  const objs=[];
+  objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
+  const kids=pages.map((_,k)=>`${6+2*k} 0 R`).join(" ");
+  objs[2]=`<< /Type /Pages /Kids [${kids}] /Count ${N} >>`;
+  objs[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  objs[5]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
+  pages.forEach((p,k)=>{
+    const c=p.join("\n");
+    objs[6+2*k]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f2(W)} ${f2(H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${7+2*k} 0 R >>`;
+    objs[7+2*k]=`<< /Length ${c.length} >>\nstream\n${c}\nendstream`;
+  });
+  const infoN=objs.length;
+  const ttl=hex(winBytes(TITLE+" - "+(S.name||"Candidate")));
+  objs[infoN]=`<< /Title <FEFF${[...(TITLE+" - "+(S.name||"Candidate"))].map(ch=>ch.codePointAt(0)>0xFFFF?"003F":ch.codePointAt(0).toString(16).padStart(4,"0")).join("")}> /Producer (Jithu CAS Exam Preparation) >>`;
+  let out="%PDF-1.4\n";const offs=[];
+  for(let n=1;n<objs.length;n++){offs[n]=out.length;out+=`${n} 0 obj\n${objs[n]}\nendobj\n`}
+  const xr=out.length;
+  out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;
+  for(let n=1;n<objs.length;n++)out+=String(offs[n]).padStart(10,"0")+" 00000 n \n";
+  out+=`trailer\n<< /Size ${objs.length} /Root 1 0 R /Info ${infoN} 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(out.length);for(let k=0;k<out.length;k++)u[k]=out.charCodeAt(k)&255;
+  return new Blob([u],{type:"application/pdf"});
+}
+
+/* ---------- Download ---------- */
+let DL;
+async function getDL(){
+  if(DL!==undefined)return DL;
+  try{DL=(window.claude&&await window.claude.use("downloads"))||null}catch(e){DL=null}
+  return DL;
+}
+async function saveBlob(blob,name){
+  const dl=await getDL();
+  if(dl){
+    try{await dl.save({filename:name,data:blob});toast("Download ready: "+name)}
+    catch(e){
+      const c=e&&e.code;
+      if(c==="declined")toast("Download cancelled.");
+      else if(c==="host_unavailable"||c==="unavailable")toast("This app can't save files. Open the page in a browser or on a computer to download.");
+      else toast("Download failed ("+(c||"error")+"). Please try again.");
+    }
+    return;
+  }
+  try{
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Downloading "+name);
+  }catch(e){toast("Download failed. Please open this page in a full browser tab and try again.")}
+}
+async function doDownload(kind){
+  let blob;
+  try{blob=kind==="docx"?buildDocx():buildPDF()}
+  catch(e){console.error(e);toast("Sorry, the "+kind.toUpperCase()+" could not be created: "+(e&&e.message||e));return}
+  await saveBlob(blob,`Jithu_CAS_Exam_${safeName()}.${kind}`);
+}
+async function downloadRecs(){
+  try{
+    const files=[];
+    for(let i=0;i<8;i++){
+      const b=MEM[i];if(!b)continue;
+      const ext=/mp4/.test(b.type)?"mp4":/audio/.test(b.type)?"webm":"webm";
+      files.push({name:`Q${i+1}_${Q[i].t.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")}.${ext}`,data:new Uint8Array(await b.arrayBuffer())});
+    }
+    const tx=[TITLE,"Candidate: "+(S.name||"—"),"Date: "+fmtDate(S.date),"Mode: "+modeLabel(),""].concat(Q.map((q,i)=>"Q"+(i+1)+". "+q.q+"\n"+(ansText(i)||"No answer provided.")+"\n")).join("\n");
+    files.push({name:"Transcripts.txt",data:enc.encode(tx)});
+    await saveBlob(zip(files,"application/zip"),`Jithu_CAS_Recordings_${safeName()}.zip`);
+  }catch(e){console.error(e);toast("Could not build the recordings zip: "+(e&&e.message||e))}
+}
+
+/* ---------- Boot ---------- */
+function render(){
+  $("#modalRoot").innerHTML="";
+  renderTop();showNotice();
+  if(S.stage==="exam")renderExam();else if(S.stage==="review")renderReview();else renderWelcome();
+}
+window.addEventListener("pagehide",()=>{persist()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)persist()});
+load();
+if(S.stage==="welcome")render();
+(async()=>{if(S.rec.some(Boolean))await restoreRecs();if(S.stage!=="welcome")render();initEngine()})();
+</script>
+</body>
+</html>
