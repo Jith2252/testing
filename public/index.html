@@ -158,6 +158,7 @@ textarea{display:block;width:100%;min-height:340px;padding:16px 18px;font:17px/1
 .rq-v{padding:14px 18px 0}.rq-v video{width:100%;max-width:480px;border-radius:10px;background:#000}
 @media (max-width:700px){.vbox{grid-template-columns:minmax(0,1fr)}.vtm{font-size:42px}}
 .resume{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.rrow{display:flex;gap:8px}.rrow .t{text-transform:uppercase;letter-spacing:1px}
+.fld.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:560px){.fld.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -178,23 +179,86 @@ textarea{display:block;width:100%;min-height:340px;padding:16px 18px;font:17px/1
 const BUILD="server"; /* Heroku build: answers + recordings are synced to the Express/Postgres backend */
 const VOICE_SECS=90;
 /* ---------- Data ---------- */
-const Q=[
- {t:"Why did you choose the UK?",q:"Why did you choose the UK? How is studying in the UK different from studying in your home country?"},
- {t:"Other English-speaking countries",q:"What other English-speaking countries did you consider, and why did you not choose them?"},
- {t:"University of Law",q:"Tell me about the University of Law and explain how you researched it."},
- {t:"Other universities",q:"What other universities did you research, and why did you choose ULaw instead?"},
- {t:"Course selection and academic background",q:"Tell me about your chosen course and how it connects with your academic and professional background."},
- {t:"Course modules and career goals",q:"Explain the course modules and how they support your future career goals."},
- {t:"Online study and home country",q:"Why can't you study this course online or in your home country?"},
- {t:"Future employment",q:"Which company would you like to work for after graduation, in what role, and why?"}
+const MAXQ=10, EXAM_Q=10;
+const UNIS={
+  ulaw:{name:"The University of Law",short:"ULaw",city:"Birmingham",course:"MSc Cyber Security Management with Professional Practice",campus:"Birmingham",intake:"February 2027",duration:"Two years, full-time"},
+  teesside:{name:"Teesside University",short:"Teesside",city:"Middlesbrough",course:"MSc Cyber Security",campus:"Middlesbrough",intake:"",duration:""}
+};
+/* 40-question bank. Tokens: {uni} {short} {city} {campus} {course}. Each exam draws 10 at random (see pickQuestions). */
+const BANK=[
+ {id:1,cat:"uk",t:"Why did you choose the UK?",q:"Why did you choose the UK? How is studying in the UK different from studying in your home country?"},
+ {id:2,cat:"countries",t:"Other English-speaking countries",q:"What other English-speaking countries did you consider, and why did you not choose them?"},
+ {id:3,cat:"uni",t:"{uni}",q:"Tell me about {uni} and explain how you researched it."},
+ {id:4,cat:"others",t:"Other universities",q:"What other universities did you research, and why did you choose {short} instead?"},
+ {id:5,cat:"course",t:"Course selection and academic background",q:"Tell me about your chosen course and how it connects with your academic and professional background."},
+ {id:6,cat:"modules",t:"Course modules and career goals",q:"Explain the course modules and how they support your future career goals."},
+ {id:7,cat:"online",t:"Online study and home country",q:"Why can't you study this course online or in your home country?"},
+ {id:8,cat:"employment",t:"Future employment",q:"Which company would you like to work for after graduation, in what role, and why?"},
+ {id:9,cat:"acc",t:"Where you will live",q:"Where will you live while studying in {city}? Have you booked it, and how did you find it?"},
+ {id:10,cat:"acc",t:"Accommodation cost",q:"How much will your accommodation cost each month, and how will you pay for it?"},
+ {id:11,cat:"acc",t:"University or private housing",q:"Did you consider university accommodation as well as private housing in {city}, and why did you choose this option?"},
+ {id:12,cat:"acc",t:"Travelling to campus",q:"How will you travel to the {campus} campus each day, and how long and how expensive will that journey be?"},
+ {id:13,cat:"acc",t:"Living in {city}",q:"What have you learned about {city} as a place to live, such as safety, transport and the cost of living?"},
+ {id:14,cat:"acc",t:"Deposit and advance rent",q:"Will you need to pay a deposit or advance rent? Where will that money come from?"},
+ {id:15,cat:"fin",t:"Tuition fees",q:"What are the tuition fees for your course, and how much have you already paid?"},
+ {id:16,cat:"fin",t:"Funding your studies",q:"How will you pay for your tuition fees and living costs during your studies?"},
+ {id:17,cat:"fin",t:"Your sponsor",q:"Who is funding your studies? What is their relationship to you, and how do they earn their income?"},
+ {id:18,cat:"fin",t:"Maintenance funds and bank statements",q:"Explain the funds shown in your bank statements. Where did this money come from, and how long has it been in the account?"},
+ {id:19,cat:"fin",t:"Monthly living expenses",q:"What do you expect your monthly living expenses in the UK to be? Please break them down."},
+ {id:20,cat:"fin",t:"Part-time work",q:"Do you plan to work part-time while studying? What are you allowed to do, and could you complete your studies without that income?"},
+ {id:21,cat:"fin",t:"Education loan",q:"Have you taken an education loan? Who will repay it, and how?"},
+ {id:22,cat:"fin",t:"Scholarships and discounts",q:"Have you applied for any scholarship or fee discount, and what will you do if you do not receive it?"},
+ {id:23,cat:"fin",t:"Health surcharge and healthcare",q:"What is the Immigration Health Surcharge, and have you paid it? How will you access healthcare in the UK?"},
+ {id:24,cat:"fin",t:"If your money runs short",q:"What would you do if you ran short of money during your course?"},
+ {id:25,cat:"gen",t:"Previous qualification",q:"Tell me about your highest qualification: the subject, the grade and when you finished."},
+ {id:26,cat:"gen",t:"Gaps in study or work",q:"Is there any gap between your last study or job and this course? Please explain it."},
+ {id:27,cat:"gen",t:"Why cyber security, why now",q:"Why did you choose cyber security, and why do you want to study it at master's level now?"},
+ {id:28,cat:"gen",t:"Work experience",q:"How does your work experience prepare you for this course?"},
+ {id:29,cat:"gen",t:"Assessment and dissertation",q:"How will your course be assessed, and what are you planning for your dissertation or final project?"},
+ {id:30,cat:"gen",t:"Start date and offer conditions",q:"When does your course start, how long does it last, and what conditions did your offer have?"},
+ {id:31,cat:"gen",t:"Your English level",q:"How did you prove your English language ability, and how confident are you studying in English?"},
+ {id:32,cat:"gen",t:"Who helped you apply",q:"Did an agent or anyone else help with your application? What did you do yourself?"},
+ {id:33,cat:"gen",t:"Travel and visa history",q:"Have you travelled to the UK or any other country before, and have you ever been refused a visa?"},
+ {id:34,cat:"gen",t:"Family and friends in the UK",q:"Do you have any family or friends in the UK? Will they help you during your studies?"},
+ {id:35,cat:"gen",t:"Student visa conditions",q:"What do you understand about your student visa conditions, such as attendance and reporting to the university?"},
+ {id:36,cat:"gen",t:"Support for international students",q:"What support services does {short} offer international students, and how will you use them?"},
+ {id:37,cat:"gen",t:"Local industry and networking",q:"What do you know about the cyber security industry around {city}, and how will you build professional contacts?"},
+ {id:38,cat:"gen",t:"Ties to your home country",q:"What ties do you have to your home country, and what will you do after your studies?"},
+ {id:39,cat:"gen",t:"Certifications and skills",q:"Which certifications or technical skills do you already have, and what do you plan to add during the course?"},
+ {id:40,cat:"gen",t:"Five-year plan",q:"Where do you see yourself five years after graduation?"}
 ];
+const CAT_ORDER={uk:1,countries:2,uni:3,others:4,course:5,modules:6,online:7,gen:8,acc:9,fin:10,employment:11};
+const uniOf=u=>UNIS[u]||UNIS.ulaw;
+function fillTokens(txt,ctx){
+  const u=uniOf(ctx.uni);
+  return String(txt).replace(/\{(uni|short|city|campus|course)\}/g,(_,k)=>({uni:u.name,short:u.short,city:ctx.campus||u.city,campus:ctx.campus||u.city,course:ctx.course||u.course})[k]);
+}
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+/* Random exam of EXAM_Q questions: guarantees a spread across the main areas, fills the rest at random,
+   then puts them in a natural interview order (background > university > course > accommodation > finance > career). */
+function pickQuestions(ctx){
+  const chosen=[];
+  const take=(cats,n)=>{
+    const pool=BANK.filter(b=>(!cats||cats.includes(b.cat))&&!chosen.includes(b));
+    for(let k=0;k<n&&pool.length&&chosen.length<EXAM_Q;k++)chosen.push(pool.splice(rnd(pool.length),1)[0]);
+  };
+  take(["uk","countries"],1);take(["uni","others"],1);take(["course","modules"],1);
+  take(["acc"],1);take(["fin"],2);take(["gen"],1);take(["online","employment"],1);
+  take(null,EXAM_Q-chosen.length);
+  chosen.sort((a,b)=>CAT_ORDER[a.cat]-CAT_ORDER[b.cat]);
+  return chosen.map(b=>({id:b.id,cat:b.cat,t:fillTokens(b.t,ctx),q:fillTokens(b.q,ctx)}));
+}
+const LEGACY=BANK.slice(0,8).map(b=>({id:b.id,cat:b.cat,t:fillTokens(b.t,{uni:"ulaw"}),q:fillTokens(b.q,{uni:"ulaw"})}));
+let Q=LEGACY.slice();
+const N=()=>Q.length;
+function syncQ(){Q=Array.isArray(S.qs)&&S.qs.length?S.qs:LEGACY}
 const TITLE="Jithu CAS Exam Preparation";
 const KEY="jithu-cas-exam-v1";
 const $=s=>document.querySelector(s);
 const app=$("#app");
 
 /* ---------- State & storage ---------- */
-const blank=()=>({code:"",stage:"welcome",mode:"type",name:"",date:"",cur:0,answers:Array(8).fill(""),rec:Array(8).fill(null),final:null});
+const blank=()=>({code:"",stage:"welcome",mode:"type",uni:"ulaw",course:"",campus:"",intake:"",qs:[],name:"",date:"",cur:0,answers:Array(MAXQ).fill(""),rec:Array(MAXQ).fill(null),final:null});
 let S=blank(), storageOK=true;
 try{localStorage.setItem("__t","1");localStorage.removeItem("__t")}catch(e){storageOK=false}
 function load(){
@@ -204,13 +268,17 @@ function load(){
     const o=JSON.parse(r);
     if(o&&Array.isArray(o.answers)){
       S=Object.assign(blank(),o);
-      S.answers=Array.from({length:8},(_,i)=>typeof o.answers[i]==="string"?o.answers[i]:"");
-      S.rec=Array.from({length:8},(_,i)=>o.rec&&o.rec[i]&&typeof o.rec[i]==="object"?o.rec[i]:null);
+      S.answers=Array.from({length:MAXQ},(_,i)=>typeof o.answers[i]==="string"?o.answers[i]:"");
+      S.rec=Array.from({length:MAXQ},(_,i)=>o.rec&&o.rec[i]&&typeof o.rec[i]==="object"?o.rec[i]:null);
       S.mode=o.mode==="voice"?"voice":"type";
-      S.cur=Math.min(7,Math.max(0,parseInt(S.cur)||0));
+      S.uni=UNIS[o.uni]?o.uni:"ulaw";
+      ["course","campus","intake"].forEach(k=>{if(typeof S[k]!=="string")S[k]=""});
+      S.qs=Array.isArray(o.qs)?o.qs.filter(x=>x&&typeof x.q==="string"&&typeof x.t==="string").slice(0,MAXQ):[];
+      S.cur=Math.min(Math.max(1,(S.qs.length||8))-1,Math.max(0,parseInt(S.cur)||0));
       if(!["welcome","exam","review"].includes(S.stage))S.stage="welcome";
     }
   }catch(e){}
+  syncQ();
 }
 function saveLocal(){
   if(!storageOK)return false;
@@ -225,7 +293,7 @@ const words=t=>{t=t.trim();return t?t.split(/\s+/).length:0};
 const isVoice=()=>S.mode==="voice";
 const hasRec=i=>!!S.rec[i];
 const answered=i=>S.answers[i].trim().length>0||hasRec(i);
-const nAnswered=()=>S.answers.filter((_,i)=>answered(i)).length;
+const nAnswered=()=>S.answers.slice(0,N()).filter((_,i)=>answered(i)).length;
 const modeLabel=()=>isVoice()?`Voice & video exam (${VOICE_SECS} seconds per question)`:"Typed exam (no time limit)";
 function ansText(i){
   const a=S.answers[i]; if(a.trim())return a;
@@ -284,7 +352,7 @@ const idbGet=k=>idbDo("readonly",s=>s.get(k));
 const idbDel=k=>idbDo("readwrite",s=>s.delete(k));
 const idbClear=()=>idbDo("readwrite",s=>s.clear());
 async function restoreRecs(){
-  for(let i=0;i<8;i++){
+  for(let i=0;i<MAXQ;i++){
     if(!S.rec[i])continue;
     let b=MEM[i]||await idbGet("q"+i),gone=false;
     if(!b){const r=await fetchRec(i);b=r.blob;gone=r.gone}
@@ -302,7 +370,7 @@ async function apiJ(method,url,body){
   return d;
 }
 let syncT=null,syncBusy=false,syncDirty=false,syncOK=true;
-const payload=()=>({name:S.name,date:S.date,mode:S.mode,stage:S.stage,cur:S.cur,answers:S.answers,rec:S.rec.map(r=>r?{dur:r.dur,type:r.type,size:r.size}:null),final:S.final});
+const payload=()=>({uni:S.uni,course:S.course,campus:S.campus,intake:S.intake,qs:S.qs.map(x=>({id:x.id,cat:x.cat,t:x.t,q:x.q})),name:S.name,date:S.date,mode:S.mode,stage:S.stage,cur:S.cur,answers:S.answers,rec:S.rec.map(r=>r?{dur:r.dur,type:r.type,size:r.size}:null),final:S.final});
 function setSync(ok){
   if(ok===syncOK)return;
   syncOK=ok;
@@ -337,7 +405,7 @@ async function uploadRec(i,blob){
   }catch(e){return false}
 }
 async function uploadPending(){
-  for(let i=0;i<8;i++)if(S.rec[i]&&!S.rec[i].up&&MEM[i])await uploadRec(i,MEM[i]);
+  for(let i=0;i<MAXQ;i++)if(S.rec[i]&&!S.rec[i].up&&MEM[i])await uploadRec(i,MEM[i]);
 }
 const apiDelRec=i=>S.code?fetch(`/api/sessions/${S.code}/recordings/${i}`,{method:"DELETE"}).catch(()=>{}):0;
 const apiDeleteSession=code=>code?fetch("/api/sessions/"+code,{method:"DELETE"}).catch(()=>{}):0;
@@ -355,8 +423,8 @@ async function resumeByCode(raw){
   if(c.length!==12)throw new Error("Codes look like ABCD-EFGH-JK23.");
   c=c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8);
   const d=await apiJ("GET","/api/sessions/"+c);
-  S=Object.assign(blank(),{code:d.code,name:d.name,date:d.date,mode:d.mode==="voice"?"voice":"type",stage:d.stage==="review"?"review":"exam",cur:d.cur,answers:d.answers,final:d.final,
-    rec:d.rec.map((r,i)=>r&&d.recorded.includes(i)?Object.assign({},r,{up:true}):null)});
+  S=Object.assign(blank(),{code:d.code,uni:UNIS[d.uni]?d.uni:"ulaw",course:d.course||"",campus:d.campus||"",intake:d.intake||"",qs:Array.isArray(d.qs)?d.qs:[],name:d.name,date:d.date,mode:d.mode==="voice"?"voice":"type",stage:d.stage==="review"?"review":"exam",cur:d.cur,answers:Array.from({length:MAXQ},(_,i)=>d.answers[i]||""),final:d.final,
+    rec:Array.from({length:MAXQ},(_,i)=>d.rec[i]&&d.recorded.includes(i)?Object.assign({},d.rec[i],{up:true}):null)});syncQ();
   for(const k in MEM)delete MEM[k];await idbClear();
   saveLocal();await restoreRecs();render();window.scrollTo(0,0);
 }
@@ -386,6 +454,7 @@ function renderTop(){
   if(S.stage==="welcome")return;
   const c=document.createElement("span");c.className="chip";c.textContent="Candidate: "+(S.name||"—");t.appendChild(c);
   if(S.code){const k=document.createElement("span");k.className="chip";k.title="Your resume code";k.textContent="Code: "+S.code;t.appendChild(k)}
+  const u=document.createElement("span");u.className="chip";u.textContent=uniOf(S.uni).short;t.appendChild(u);
   const a=document.createElement("span");a.className="chip";a.textContent=isVoice()?`Voice exam · ${VOICE_SECS}s per question`:"Typed exam · No time limit · Autosave on";t.appendChild(a);
   const b=document.createElement("button");b.className="btn ghost-w";b.textContent="Restart Examination";b.onclick=askRestart;t.appendChild(b);
 }
@@ -403,13 +472,10 @@ function renderWelcome(){
   app.innerHTML=`
   <section class="hero"><span class="tag">Mock Interview Examination</span>
     <h2>CAS / Visa Compliance Interview — Practice Examination</h2>
-    <p>Prepare for the eight questions commonly asked in a University of Law CAS interview. Choose a typed exam with no time limit, or a spoken exam with ${VOICE_SECS} seconds per question. Nothing is ever submitted or advanced automatically.</p></section>
+    <p>Practise the questions commonly asked in a CAS / visa compliance interview. Pick your university, then take a typed exam with no time limit or a spoken exam with ${VOICE_SECS} seconds per question. Each exam draws ${EXAM_Q} random questions from a bank of ${BANK.length}, covering your choice of UK and university, course, accommodation, finances and more. Nothing is ever submitted or advanced automatically.</p></section>
   <div class="grid2">
     <section class="card"><h3>Examination details</h3>
-      <dl class="kv"><dt>University</dt><dd>The University of Law</dd>
-      <dt>Course</dt><dd>MSc Cyber Security Management with Professional Practice</dd>
-      <dt>Campus</dt><dd>Birmingham</dd><dt>Intake</dt><dd>February 2027</dd>
-      <dt>Duration</dt><dd>Two years, full-time</dd><dt>Questions</dt><dd>8 questions</dd></dl>
+      <dl class="kv" id="detKv"></dl>
       <ul class="rules">
         <li><span><b>Typed exam:</b> no timers, no warnings, as long as you need.</span></li>
         <li><span><b>Voice exam:</b> ${VOICE_SECS} seconds per answer; recording stops at 0:00 but you move on only when you click Submit &amp; Next.</span></li>
@@ -419,6 +485,12 @@ function renderWelcome(){
     </section>
     <section class="card"><h3>Candidate information</h3>
       <form id="startForm" novalidate>
+        <fieldset class="modes"><legend class="f">Choose university</legend>
+          <label class="mode" id="u-ulaw"><input type="radio" name="uni" value="ulaw" checked><span><b>The University of Law</b><small>Birmingham campus</small></span></label>
+          <label class="mode" id="u-teesside"><input type="radio" name="uni" value="teesside"><span><b>Teesside University</b><small>Middlesbrough campus</small></span></label>
+        </fieldset>
+        <div class="fld"><label class="f" for="cc">Course</label><input class="t" id="cc" maxlength="150"></div>
+        <div class="fld two"><div><label class="f" for="cp">Campus / city</label><input class="t" id="cp" maxlength="80"></div><div><label class="f" for="ci">Intake</label><input class="t" id="ci" maxlength="40" placeholder="e.g. January 2027"></div></div>
         <fieldset class="modes"><legend class="f">Choose examination mode</legend>
           <label class="mode" id="m-type"><input type="radio" name="mode" value="type" checked><span><b>Typed exam</b><small>Type your answers. No time limit.</small></span></label>
           <label class="mode" id="m-voice"><input type="radio" name="mode" value="voice"><span><b>Voice &amp; video exam</b><small id="vmSub">Checking availability…</small></span></label>
@@ -430,10 +502,22 @@ function renderWelcome(){
       <div class="resume"><label class="f" for="rc">Already started? Resume with your code</label>
         <div class="rrow"><input class="t" id="rc" placeholder="ABCD-EFGH-JK23" maxlength="20" autocomplete="off" spellcheck="false"><button class="btn" id="rb" type="button">Resume</button></div>
         <div class="err" id="rcErr"></div></div>
-      <p class="disc">This is an independent practice tool. It is not affiliated with, endorsed by, or connected to The University of Law, UKVI or any official examination provider. Your answers and recordings are saved on the exam server under a private resume code, and are deleted automatically after the retention period (default 30 days). Recordings include your face and voice; only start the voice exam if you are happy with that.</p>
+      <p class="disc">This is an independent practice tool. It is not affiliated with, endorsed by, or connected to The University of Law, Teesside University, UKVI or any official examination provider. Your answers and recordings are saved on the exam server under a private resume code, and are deleted automatically after the retention period (default 30 days). Recordings include your face and voice; only start the voice exam if you are happy with that.</p>
     </section>
   </div>`;
   $("#cn").value=S.name||""; $("#cd").value=S.date||todayISO();
+  const selUni=()=>document.querySelector('input[name=uni]:checked').value;
+  const fillDet=()=>{
+    const u=uniOf(selUni()),dl=$("#detKv");dl.innerHTML="";
+    [["University",u.name],["Course",$("#cc").value||u.course],["Campus",$("#cp").value||u.campus],["Intake",$("#ci").value||"—"],["Questions",EXAM_Q+" random questions per exam (bank of "+BANK.length+")"]].forEach(([k,v])=>{
+      const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=k;b.textContent=v;dl.append(a,b)});
+  };
+  const setDefaults=()=>{const u=uniOf(selUni());$("#cc").value=u.course;$("#cp").value=u.campus;$("#ci").value=u.intake;fillDet()};
+  document.querySelector('input[name=uni][value='+(UNIS[S.uni]?S.uni:"ulaw")+']').checked=true;
+  setDefaults();
+  if(S.course)$("#cc").value=S.course;if(S.campus)$("#cp").value=S.campus;if(S.intake)$("#ci").value=S.intake;fillDet();
+  document.querySelectorAll('input[name=uni]').forEach(r=>r.onchange=setDefaults);
+  ["cc","cp","ci"].forEach(id=>$("#"+id).oninput=fillDet);
   if(S.mode==="voice")$("#m-voice input").checked=true;
   updateModeCards();
   $("#rb").onclick=async()=>{
@@ -447,7 +531,8 @@ function renderWelcome(){
     const n=$("#cn").value.trim();
     if(!n){$("#cnErr").textContent="Please enter the candidate name to begin.";$("#cn").focus();return}
     const m=document.querySelector('input[name=mode]:checked').value;
-    S.code="";S.name=n;S.date=$("#cd").value;S.mode=m==="voice"&&ENGINE.kind?"voice":"type";S.stage="exam";S.cur=0;persist();render();window.scrollTo(0,0);
+    S.code="";S.uni=selUni();S.course=$("#cc").value.trim()||uniOf(S.uni).course;S.campus=$("#cp").value.trim()||uniOf(S.uni).campus;S.intake=$("#ci").value.trim();
+    S.qs=pickQuestions({uni:S.uni,campus:S.campus,course:S.course});S.answers=Array(MAXQ).fill("");S.rec=Array(MAXQ).fill(null);S.name=n;S.date=$("#cd").value;S.mode=m==="voice"&&ENGINE.kind?"voice":"type";S.stage="exam";S.cur=0;persist();render();window.scrollTo(0,0);
   };
 }
 
@@ -477,9 +562,9 @@ function refreshChrome(){
       b.setAttribute("aria-current",i===S.cur?"step":"false");
     });
   }
-  const pt=$("#progT"); if(pt){pt.innerHTML=`<span><b>Question ${S.cur+1} of 8</b></span><span>${done} completed · ${8-done} remaining</span>`}
-  const pb=$("#progB"); if(pb)pb.style.width=(done/8*100)+"%";
-  const ss=$("#sideSub"); if(ss)ss.textContent=`${done} of 8 answered`;
+  const pt=$("#progT"); if(pt){pt.innerHTML=`<span><b>Question ${S.cur+1} of ${N()}</b></span><span>${done} completed · ${N()-done} remaining</span>`}
+  const pb=$("#progB"); if(pb)pb.style.width=(done/N()*100)+"%";
+  const ss=$("#sideSub"); if(ss)ss.textContent=`${done} of ${N()} answered`;
 }
 function autoGrow(ta){ta.style.height="auto";ta.style.height=Math.max(isVoice()?170:340,ta.scrollHeight+4)+"px"}
 function go(i){S.cur=i;S.final=null;persist();renderExam();window.scrollTo({top:0})}
@@ -507,7 +592,7 @@ function renderExam(){
       <div class="side-btns"><button class="btn" id="goReview">Review all answers</button></div>
     </aside>
     <main class="panel">
-      <div class="prog"><div class="prog-t" id="progT"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8"><i id="progB"></i></div></div>
+      <div class="prog"><div class="prog-t" id="progT"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${N()}"><i id="progB"></i></div></div>
       <section class="qcard">
         <span class="qlab">Question ${i+1}</span>
         <div class="qtitle" id="qTitle"></div>
@@ -548,8 +633,8 @@ function renderExam(){
   if(S.answers[i]){setSaved("ok","✓ Saved")}
   $("#prev").disabled=i===0; $("#prev").onclick=()=>{flushSave(false);go(i-1)};
   $("#save").onclick=()=>flushSave(true);
-  const nx=$("#next"); nx.textContent=i===7?"Submit & Review →":"Submit & Next →";
-  nx.onclick=()=>{cleanupVoice();flushSave(false);if(i===7)toReview();else go(i+1)};
+  const nx=$("#next"); nx.textContent=i===N()-1?"Submit & Review →":"Submit & Next →";
+  nx.onclick=()=>{cleanupVoice();flushSave(false);if(i===N()-1)toReview();else go(i+1)};
   $("#goReview").onclick=()=>{flushSave(false);toReview()};
   if(vo)mountVoice(i);else if(window.innerWidth>960)ta.focus({preventScroll:true});
 }
@@ -714,7 +799,7 @@ function cleanupVoice(){
 /* ---------- Review ---------- */
 function renderReview(){
   cleanupVoice();
-  const done=nAnswered(),un=8-done,haveMedia=Object.keys(MEM).length>0;
+  const done=nAnswered(),un=N()-done,haveMedia=Object.keys(MEM).length>0;
   app.innerHTML=`
   <h2 class="print-title" id="pt"></h2>
   ${S.final?`<div class="okbar">✓ Examination submitted on ${S.final}. You can still download your answers below.</div>`:""}
@@ -723,7 +808,7 @@ function renderReview(){
     <div class="stat"><small>Examination date</small><b id="sDate"></b></div>
     <div class="stat"><small>Mode</small><b id="sMode"></b></div>
     <div class="stat"><small>Resume code</small><b id="sCode" style="font-size:16px"></b></div>
-    <div class="stat"><small>Total questions</small><b>8</b></div>
+    <div class="stat"><small>Total questions</small><b>${N()}</b></div>
     <div class="stat g"><small>Answered</small><b>${done}</b></div>
     <div class="stat ${un?"a":"g"}"><small>Unanswered</small><b>${un}</b></div>
   </div>
@@ -761,7 +846,7 @@ function renderReview(){
     toast("If no print dialog opened, printing is blocked in this embedded view. Download the PDF and print it, or open the page in a full browser tab.",7000);
   };
   $("#fin").onclick=()=>{
-    const body=["You are about to submit your examination with "+done+" of 8 questions answered."];
+    const body=["You are about to submit your examination with "+done+" of "+N()+" questions answered."];
     if(un)body.push(un+" question"+(un>1?"s are":" is")+" still unanswered. You can go back and complete "+(un>1?"them":"it")+" first.");
     body.push("You can still edit answers and download your documents after submitting.");
     modal({title:"Submit examination?",body,ok:"Yes, submit",onOk:finalSubmit});
@@ -799,6 +884,7 @@ function zip(files,mime){
 }
 
 /* ---------- DOCX ---------- */
+function progLine(){const u=uniOf(S.uni);return [S.course||u.course,u.name+(S.campus||u.campus?", "+(S.campus||u.campus):""),S.intake?S.intake+" intake":""].filter(Boolean).join(" · ")}
 function buildDocx(){
   const x=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,"").replace(/\t/g,"    ").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   const run=(t,o={})=>`<w:r><w:rPr>${o.b?"<w:b/>":""}${o.i?"<w:i/>":""}${o.color?`<w:color w:val="${o.color}"/>`:""}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:""}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
@@ -807,9 +893,9 @@ function buildDocx(){
   let b="";
   b+=para(run(TITLE,{b:1,sz:44,color:"0B1F44"}),{after:40,jc:"left"});
   b+=para(run("Mock CAS / Visa Compliance Interview Examination",{sz:24,color:"1D4ED8"}),{after:40});
-  b+=para(run("MSc Cyber Security Management with Professional Practice · The University of Law, Birmingham · February 2027 intake",{sz:20,color:"5B6678"}),{after:200});
+  b+=para(run(progLine(),{sz:20,color:"5B6678"}),{after:200});
   const info=(l,v)=>para(run(l+": ",{b:1,sz:22})+run(v,{sz:22}),{after:40});
-  b+=info("Candidate name",S.name||"—")+info("Exam mode",modeLabel())+info("Examination date",fmtDate(S.date))+info("Total questions","8")+info("Answered / unanswered",done+" / "+(8-done));
+  b+=info("Candidate name",S.name||"—")+info("Exam mode",modeLabel())+info("Examination date",fmtDate(S.date))+info("Total questions",String(N()))+info("Answered / unanswered",done+" / "+(N()-done));
   b+=para("",{after:120});
   Q.forEach((q,i)=>{
     b+=para(run("Question "+(i+1)+" — "+q.t,{b:1,sz:26,color:"0B1F44"}),{keep:1,shd:"E8EFFF",before:240,after:100});
@@ -899,9 +985,9 @@ function buildPDF(){
     lines.forEach((ln,k)=>{text(ln,"F1",11,M+130,y-k*15)});y-=lines.length*15+3;
   };
   info("Candidate name",S.name||"—");info("Examination date",fmtDate(S.date));info("Exam mode",modeLabel());
-  info("Programme","MSc Cyber Security Management with Professional Practice");
-  info("University / campus","The University of Law, Birmingham (February 2027 intake)");
-  info("Total questions","8");info("Answered",String(done));info("Unanswered",String(8-done));
+  info("University",uniOf(S.uni).name);info("Programme",S.course||uniOf(S.uni).course);
+  info("Campus / intake",(S.campus||uniOf(S.uni).campus)+(S.intake?" · "+S.intake+" intake":""));
+  info("Total questions",String(N()));info("Answered",String(done));info("Unanswered",String(N()-done));
   y-=8;ops.push(`0.85 0.88 0.92 RG 0.8 w ${f2(M)} ${f2(y)} m ${f2(W-M)} ${f2(y)} l S`);y-=20;
   Q.forEach((q,i)=>{
     const tl=wrap("Question "+(i+1)+" — "+q.t,"F2",12,CW-20);
@@ -922,19 +1008,19 @@ function buildPDF(){
     }else{ensure(16);text("No answer provided.","F3",10.5,M+12,y,col(180,83,9));y-=15}
     y-=18;
   });
-  const N=pages.length;
+  const PN=pages.length;
   pages.forEach((p,k)=>{
     ops=p;
     ops.push(`0.85 0.88 0.92 RG 0.6 w ${f2(M)} 42 m ${f2(W-M)} 42 l S`);
     text(TITLE+"  |  "+(S.name||""),"F1",8.5,M,28,col(91,102,120));
-    const pg="Page "+(k+1)+" of "+N,wd=meas(winBytes(pg),"F1",8.5);
+    const pg="Page "+(k+1)+" of "+PN,wd=meas(winBytes(pg),"F1",8.5);
     text(pg,"F1",8.5,W-M-wd,28,col(91,102,120));
   });
   /* assemble */
   const objs=[];
   objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
   const kids=pages.map((_,k)=>`${6+2*k} 0 R`).join(" ");
-  objs[2]=`<< /Type /Pages /Kids [${kids}] /Count ${N} >>`;
+  objs[2]=`<< /Type /Pages /Kids [${kids}] /Count ${PN} >>`;
   objs[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objs[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
   objs[5]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
@@ -990,7 +1076,7 @@ async function doDownload(kind){
 async function downloadRecs(){
   try{
     const files=[];
-    for(let i=0;i<8;i++){
+    for(let i=0;i<MAXQ;i++){
       const b=MEM[i];if(!b)continue;
       const ext=/mp4/.test(b.type)?"mp4":/audio/.test(b.type)?"webm":"webm";
       files.push({name:`Q${i+1}_${Q[i].t.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")}.${ext}`,data:new Uint8Array(await b.arrayBuffer())});
@@ -1003,6 +1089,7 @@ async function downloadRecs(){
 
 /* ---------- Boot ---------- */
 function render(){
+  syncQ();
   $("#modalRoot").innerHTML="";
   renderTop();showNotice();
   if(S.stage==="exam")renderExam();else if(S.stage==="review")renderReview();else renderWelcome();

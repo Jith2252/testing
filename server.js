@@ -26,6 +26,8 @@ app.use((req, res, next) => {
   next();
 });
 
+const MAXQ = 10;
+const UNIS = ["ulaw", "teesside"];
 const MAX_REC_BYTES = 80 * 1024 * 1024;
 const RETENTION_DAYS = Math.max(1, parseInt(process.env.RETENTION_DAYS, 10) || 30);
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I
@@ -51,8 +53,12 @@ setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (!v.so
 
 function cleanState(b) {
   const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
-  const answers = Array.from({ length: 8 }, (_, i) => str(Array.isArray(b.answers) ? b.answers[i] : "", 100000));
-  const rec = Array.from({ length: 8 }, (_, i) => {
+  const answers = Array.from({ length: MAXQ }, (_, i) => str(Array.isArray(b.answers) ? b.answers[i] : "", 100000));
+  const qs = Array.isArray(b.qs)
+    ? b.qs.filter((x) => x && typeof x.q === "string" && typeof x.t === "string").slice(0, MAXQ)
+        .map((x) => ({ id: parseInt(x.id, 10) || 0, cat: str(x.cat, 20), t: str(x.t, 200), q: str(x.q, 600) }))
+    : null;
+  const rec = Array.from({ length: MAXQ }, (_, i) => {
     const r = Array.isArray(b.rec) ? b.rec[i] : null;
     return r && typeof r === "object"
       ? { dur: Math.max(0, Math.min(600, +r.dur || 0)), type: str(r.type, 80), size: Math.max(0, +r.size || 0) }
@@ -62,14 +68,20 @@ function cleanState(b) {
     name: str(b.name, 120).trim(),
     exam_date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? b.date : "",
     mode: b.mode === "voice" ? "voice" : "type",
+    uni: UNIS.includes(b.uni) ? b.uni : null,
+    course: typeof b.course === "string" ? str(b.course, 150).trim() : null,
+    campus: typeof b.campus === "string" ? str(b.campus, 80).trim() : null,
+    intake: typeof b.intake === "string" ? str(b.intake, 40).trim() : null,
+    qs: qs && qs.length ? qs : null,
     stage: ["exam", "review"].includes(b.stage) ? b.stage : "exam",
-    cur: Math.min(7, Math.max(0, parseInt(b.cur, 10) || 0)),
+    cur: Math.min(MAXQ - 1, Math.max(0, parseInt(b.cur, 10) || 0)),
     answers, rec,
     final_text: b.final ? str(b.final, 80) : null,
   };
 }
 const toClient = (r) => ({
   code: r.code, name: r.name, date: r.exam_date, mode: r.mode, stage: r.stage, cur: r.cur,
+  uni: r.uni, course: r.course, campus: r.campus, intake: r.intake, qs: r.qs,
   answers: r.answers, rec: r.rec, final: r.final_text, submitted_at: r.submitted_at,
 });
 
@@ -89,8 +101,10 @@ app.post("/api/sessions", limitCreate, express.json({ limit: "2mb" }), wrap(asyn
     const code = newCode();
     try {
       await pool.query(
-        `INSERT INTO sessions (code,name,exam_date,mode,stage,cur,answers,rec) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-        [code, s.name, s.exam_date, s.mode, s.stage, s.cur, JSON.stringify(s.answers), JSON.stringify(s.rec)]
+        `INSERT INTO sessions (code,name,exam_date,mode,stage,cur,answers,rec,uni,course,campus,intake,qs)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,COALESCE($9,'ulaw'),COALESCE($10,''),COALESCE($11,''),COALESCE($12,''),$13)`,
+        [code, s.name, s.exam_date, s.mode, s.stage, s.cur, JSON.stringify(s.answers), JSON.stringify(s.rec),
+         s.uni, s.course, s.campus, s.intake, s.qs ? JSON.stringify(s.qs) : null]
       );
       return res.status(201).json({ code });
     } catch (e) { if (e.code !== "23505") throw e; }
@@ -111,8 +125,10 @@ app.put("/api/sessions/:code", codeParam, express.json({ limit: "2mb" }), wrap(a
   const s = cleanState(req.body || {});
   if (!s.name) return res.status(400).json({ error: "Name is required." });
   const { rowCount } = await pool.query(
-    `UPDATE sessions SET name=$2,exam_date=$3,mode=$4,stage=$5,cur=$6,answers=$7,rec=$8,final_text=$9,updated_at=now() WHERE code=$1`,
-    [req.code, s.name, s.exam_date, s.mode, s.stage, s.cur, JSON.stringify(s.answers), JSON.stringify(s.rec), s.final_text]
+    `UPDATE sessions SET name=$2,exam_date=$3,mode=$4,stage=$5,cur=$6,answers=$7,rec=$8,final_text=$9,
+       uni=COALESCE($10,uni),course=COALESCE($11,course),campus=COALESCE($12,campus),intake=COALESCE($13,intake),qs=COALESCE($14,qs),updated_at=now() WHERE code=$1`,
+    [req.code, s.name, s.exam_date, s.mode, s.stage, s.cur, JSON.stringify(s.answers), JSON.stringify(s.rec), s.final_text,
+     s.uni, s.course, s.campus, s.intake, s.qs ? JSON.stringify(s.qs) : null]
   );
   if (!rowCount) return res.status(404).json({ error: "No exam found for that code." });
   res.json({ ok: true });
@@ -131,7 +147,7 @@ app.delete("/api/sessions/:code", codeParam, wrap(async (req, res) => {
 
 const qParam = (req, res, next) => {
   const q = parseInt(req.params.q, 10);
-  if (!(q >= 0 && q <= 7)) return res.status(400).json({ error: "Invalid question." });
+  if (!(q >= 0 && q < MAXQ)) return res.status(400).json({ error: "Invalid question." });
   req.q = q; next();
 };
 
@@ -198,13 +214,14 @@ const page = (title, body) => `<!doctype html><meta charset=utf-8><meta name=vie
 <header><a href="/admin">CAS exam – examiner view</a></header><main>${body}</main>`;
 
 app.get("/admin", admin, wrap(async (req, res) => {
-  const { rows } = await pool.query(`SELECT s.code,s.name,s.mode,s.answers,s.rec,s.submitted_at,s.updated_at,
+  const { rows } = await pool.query(`SELECT s.code,s.name,s.mode,s.uni,s.qs,s.answers,s.rec,s.submitted_at,s.updated_at,
     (SELECT count(*) FROM recordings r WHERE r.code=s.code) AS recs FROM sessions s ORDER BY s.updated_at DESC LIMIT 500`);
   const tr = rows.map((r) => {
-    const n = r.answers.filter((a, i) => (a || "").trim() || r.rec[i]).length;
-    return `<tr><td><a href="/admin/s/${esc(r.code)}">${esc(r.code)}</a></td><td>${esc(r.name)}</td><td>${r.mode === "voice" ? "Voice" : "Typed"}</td><td>${n}/8</td><td>${r.recs}</td><td>${r.submitted_at ? "Yes" : "No"}</td><td>${esc(new Date(r.updated_at).toISOString().replace("T", " ").slice(0, 16))} UTC</td></tr>`;
+    const total = (r.qs && r.qs.length) || 8;
+    const n = r.answers.slice(0, total).filter((a, i) => (a || "").trim() || r.rec[i]).length;
+    return `<tr><td><a href="/admin/s/${esc(r.code)}">${esc(r.code)}</a></td><td>${esc(r.name)}</td><td>${r.uni === "teesside" ? "Teesside" : "ULaw"}</td><td>${r.mode === "voice" ? "Voice" : "Typed"}</td><td>${n}/${total}</td><td>${r.recs}</td><td>${r.submitted_at ? "Yes" : "No"}</td><td>${esc(new Date(r.updated_at).toISOString().replace("T", " ").slice(0, 16))} UTC</td></tr>`;
   }).join("");
-  res.send(page("Examiner", `<h2>Candidates (${rows.length})</h2><table><tr><th>Code</th><th>Name</th><th>Mode</th><th>Answered</th><th>Recordings</th><th>Submitted</th><th>Last update</th></tr>${tr || "<tr><td colspan=7>No sessions yet.</td></tr>"}</table><p>Data older than ${RETENTION_DAYS} days is deleted automatically.</p>`));
+  res.send(page("Examiner", `<h2>Candidates (${rows.length})</h2><table><tr><th>Code</th><th>Name</th><th>University</th><th>Mode</th><th>Answered</th><th>Recordings</th><th>Submitted</th><th>Last update</th></tr>${tr || "<tr><td colspan=8>No sessions yet.</td></tr>"}</table><p>Data older than ${RETENTION_DAYS} days is deleted automatically.</p>`));
 }));
 
 app.get("/admin/s/:code", admin, codeParam, wrap(async (req, res) => {
@@ -212,8 +229,9 @@ app.get("/admin/s/:code", admin, codeParam, wrap(async (req, res) => {
   if (!rows[0]) return res.status(404).send(page("Not found", "<p>No such session.</p>"));
   const s = rows[0];
   const recs = new Set((await pool.query("SELECT q FROM recordings WHERE code=$1", [req.code])).rows.map((x) => x.q));
-  const qs = QUESTIONS.map((q, i) => `<div class=q><h3>Q${i + 1}. ${esc(q)}</h3>${recs.has(i) ? `<video controls preload=none src="/admin/rec/${esc(req.code)}/${i}"></video><div><a href="/admin/rec/${esc(req.code)}/${i}?download=1">Download recording</a></div>` : ""}<pre>${esc((s.answers[i] || "").trim() || (recs.has(i) ? "(recording only – no transcript)" : "No answer provided."))}</pre></div>`).join("");
-  res.send(page(s.name, `<h2>${esc(s.name)}</h2><p>Code <b>${esc(s.code)}</b> · ${s.mode === "voice" ? "Voice & video exam" : "Typed exam"} · Exam date: ${esc(s.exam_date || "not specified")} · Submitted: ${s.submitted_at ? esc(new Date(s.submitted_at).toISOString()) : "no"}</p>${qs}`));
+  const list = s.qs && s.qs.length ? s.qs.map((x) => x.q) : QUESTIONS;
+  const qs = list.map((q, i) => `<div class=q><h3>Q${i + 1}. ${esc(q)}</h3>${recs.has(i) ? `<video controls preload=none src="/admin/rec/${esc(req.code)}/${i}"></video><div><a href="/admin/rec/${esc(req.code)}/${i}?download=1">Download recording</a></div>` : ""}<pre>${esc((s.answers[i] || "").trim() || (recs.has(i) ? "(recording only – no transcript)" : "No answer provided."))}</pre></div>`).join("");
+  res.send(page(s.name, `<h2>${esc(s.name)}</h2><p>Code <b>${esc(s.code)}</b> · ${s.uni === "teesside" ? "Teesside University" : "The University of Law"}${s.course ? " · " + esc(s.course) : ""}${s.campus ? ", " + esc(s.campus) : ""}${s.intake ? " (" + esc(s.intake) + ")" : ""} · ${s.mode === "voice" ? "Voice & video exam" : "Typed exam"} · Exam date: ${esc(s.exam_date || "not specified")} · Submitted: ${s.submitted_at ? esc(new Date(s.submitted_at).toISOString()) : "no"}</p>${qs}`));
 }));
 
 app.get("/admin/rec/:code/:q", admin, codeParam, qParam, wrap((req, res) => sendRecording(req, res, !!req.query.download)));

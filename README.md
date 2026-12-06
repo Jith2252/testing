@@ -1,7 +1,8 @@
 # Jithu CAS Exam Preparation
 
-Mock CAS / Visa Compliance interview examination (University of Law, MSc Cyber Security Management with
-Professional Practice, Birmingham, Feb 2027 intake). One Heroku app, two exam modes chosen by the candidate:
+Mock CAS / Visa Compliance interview examination for **The University of Law** (Birmingham) and **Teesside
+University** (Middlesbrough). The candidate picks the university (course, campus and intake are editable and pre-filled)
+and one of two exam modes, in a single Heroku app:
 
 | Mode | How it works |
 |---|---|
@@ -11,6 +12,14 @@ Professional Practice, Birmingham, Feb 2027 intake). One Heroku app, two exam mo
 Both modes: autosave (browser + Postgres), previous/next navigation, review page, confirmation before final
 submit, Word (.docx) and PDF downloads generated in the browser, restart with confirmation, and a private
 **resume code** (e.g. `ABCD-EFGH-JK23`) so a candidate can continue on another device.
+
+## Questions
+`public/index.html` holds a **bank of 40 questions** (the original 8 plus accommodation, expenses/finance, visa and general
+questions). Each exam draws **10 at random**, always covering a spread of topics (at least one of: UK/countries, university,
+course, accommodation, general, career/online; at least two finance), then orders them in a natural interview flow.
+Wording adapts to the chosen university ({uni}, {short}, {city}, {campus}, {course} tokens). To change the bank edit `BANK`;
+to change the exam length edit `EXAM_Q` (max `MAXQ`, 10, which the database also enforces).
+The drawn questions are stored with the session, so resuming or reviewing always shows the same exam.
 
 ## Stack
 * Node 22, Express, `pg` (Heroku Postgres)

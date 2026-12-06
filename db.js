@@ -40,6 +40,14 @@ CREATE TABLE IF NOT EXISTS recordings (
   PRIMARY KEY (code, q)
 );
 CREATE INDEX IF NOT EXISTS sessions_updated_idx ON sessions (updated_at);
+-- v2: university choice and a per-session random question list (up to 10 of a 40-question bank)
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS uni    TEXT NOT NULL DEFAULT 'ulaw';
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS course TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS campus TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS intake TEXT NOT NULL DEFAULT '';
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS qs     JSONB;
+ALTER TABLE recordings DROP CONSTRAINT IF EXISTS recordings_q_check;
+ALTER TABLE recordings ADD CONSTRAINT recordings_q_check CHECK (q BETWEEN 0 AND 9);
 `;
 
 async function init() {
